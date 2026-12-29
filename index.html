@@ -9,823 +9,284 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="robots" content="noindex">
-<meta name="claude:search" content="Aplicativo de uma pesquisa de doutorado em Geografia sobre escolas rurais, do campo até a defesa. Acompanha secretarias, escolas num mapa, entrevistas e oficinas, uma grade de análise comparativa, capítulos, orientações, marcos, banca, gastos, cópias de segurança e produção acadêmica. Funciona como um tracker de projeto de tese.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex,nofollow">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js"></script>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#14201a,#e8eee9);--mut:light-dark(#5b6b62,#9fb0a6);--line:light-dark(#dfe5e1,#25332b);--card:light-dark(#f4f7f5,#16221b);--mata:#17402b;--mata2:light-dark(#e3ede6,#1d3326);--ocre:#e0a100;--alerta:light-dark(#b3261e,#ff8a80)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1712);--ink:light-dark(#14201a,#e8eee9);--mut:light-dark(#5b6b62,#9fb0a6);--line:light-dark(#dfe5e1,#25332b);--card:light-dark(#f4f7f5,#16221b);--mata:#17402b;--mata2:light-dark(#e3ede6,#1d3326);--ocre:#e0a100;--alerta:light-dark(#b3261e,#ff8a80)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Public Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0}h2{font-size:26px;margin:0 0 4px}h3{font-size:17px}
-a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}.mut{color:var(--mut)}.small{font-size:13px}
-pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+h1,h2,h3{line-height:1.15;margin:0}a{color:inherit}button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}.mut{color:var(--mut)}.small{font-size:13px}
+.btn{border:0;background:var(--mata);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.min{min-height:36px;padding:6px 12px;font-size:14px}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:160px;resize:vertical;font-family:ui-monospace,monospace;font-size:14px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.pill{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;margin:2px 4px 2px 0;color:#fff}
+:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
 <style>
-.top{background:var(--mata);color:#fff;padding:22px 0 26px}
-.top .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;align-items:end}
-.top h1{font-size:44px;font-weight:800;letter-spacing:-.5px}
-.top p{margin:6px 0 0;color:#cfe0d5;max-width:60ch}
-.count{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px}
-.count b{display:block;font-size:54px;line-height:1;font-weight:800;color:var(--ocre)}
-.count span{color:#e6efe9}
-.next{margin-top:10px;display:grid;gap:6px}
-.next div{display:flex;gap:10px;font-size:14px;color:#e6efe9}.next em{font-style:normal;color:var(--ocre);min-width:5.5em}
-#aviso{display:none;background:var(--ocre);color:#1d1500;padding:8px 20px;font-size:14px}
-@media(max-width:760px){.top .wrap{grid-template-columns:1fr}.top h1{font-size:34px}}
+#trava{position:fixed;inset:0;z-index:50;background:var(--mata);color:#fff;overflow:auto;padding:40px 20px}
+#trava .box{max-width:460px;margin:0 auto}#trava h1{font-size:36px;margin-bottom:8px}#trava p,#trava li{color:#dce9e0}
+#trava input{background:#fff;color:#14201a}#trava label{color:#fff}#trava a{color:var(--ocre)}
+#trava .btn{background:var(--ocre);color:#1d1500;margin-top:12px;width:100%}
+#trava .msg{min-height:1.5em;color:#ffd27a;font-size:14px}
 </style>
-<style>
-#login{position:fixed;inset:0;z-index:50;background:var(--mata);color:#fff;overflow:auto;padding:32px 20px}
-#login .box{max-width:560px;margin:0 auto}#login h1{font-size:38px;margin:0 0 8px}#login p,#login li{color:#e3ede6}
-#login input{margin:6px 0 10px;background:#fff;color:#14201a}#login a{color:var(--ocre)}
-#salvo{position:fixed;right:12px;bottom:12px;z-index:40;background:var(--mata);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px;box-shadow:0 2px 8px #0003}
-#salvo[data-erro="1"]{background:var(--ocre);color:#1d1500}
-</style>
-<div id="login" hidden><div class="box">
-<h1>Campo da tese</h1>
-<p>Os dados deste painel ficam no seu repositório privado do GitHub. Para abrir neste aparelho, cole um token de acesso. Ele fica guardado só neste aparelho.</p>
-<ol>
-<li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
-<li>Dê um nome (ex.: Painel da tese) e escolha a validade.</li>
-<li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b>tese-campo-escolas-rurais</b>.</li>
-<li>Em <b>Permissions</b>, clique em <b>+ Add permissions</b>, procure <b>Contents</b>, marque e mude o acesso para <b>Read and write</b>.</li>
-<li>Clique em <b>Generate token</b>, copie e cole abaixo.</li>
-</ol>
-<label for="ghTok" style="color:#fff">Token de acesso</label>
-<input id="ghTok" type="password" autocomplete="off" placeholder="github_pat_…">
-<button class="btn" id="lEntrar" style="background:var(--ocre);color:#1d1500">Entrar</button>
-<p id="lMsg" class="small"></p>
-</div></div>
-<div id="salvo" role="status" hidden></div>
-<div id="aviso"></div>
-<header class="top">
-  <div class="wrap">
-    <div>
-      <div class="small" style="color:#cfe0d5">Doutorado POSGEO/UFF · CAAE 00751226.8.0000.8160 · Parecer 8.925.638 (aprovado em 06/12/2026)</div>
-      <h1>Campo da tese</h1>
-      <p>Escolas rurais na interface urbano-rural: Cachoeiras de Macacu, Guapimirim, Itaboraí e Magé. Duas escolas por município, uma coleção de situações.</p>
+<div id="trava">
+  <div class="box">
+    <h1>Campo da tese</h1>
+    <div id="tSenha" hidden>
+      <p>Digite sua senha para abrir.</p>
+      <label for="pw1">Senha</label><input id="pw1" type="password" autocomplete="current-password">
+      <button class="btn" id="bAbrir">Abrir</button>
+      <p class="msg" id="mAbrir"></p>
+      <p class="small"><button class="btn sec min" id="bEsqueci" style="background:transparent;color:#fff;border-color:#ffffff55;width:auto">Esqueci a senha</button></p>
     </div>
-    <div class="count">
-      <b id="dias">–</b><span id="diasTxt">dias até o prazo das anuências</span>
-      <div class="next" id="proximas"></div>
+    <div id="tNovo" hidden>
+      <p>Primeiro acesso neste aparelho. Cole o token do GitHub e crie uma senha. A senha será pedida sempre que o app abrir; o token fica guardado só neste aparelho, cifrado com ela.</p>
+      <details style="margin:8px 0"><summary style="cursor:pointer;color:#fff">Como criar o token</summary>
+        <ol class="small">
+          <li>Abra <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a>.</li>
+          <li>Dê um nome e escolha a validade.</li>
+          <li>Em <b>Repository access</b>, marque <b>Only select repositories</b> e escolha <b>tese-campo-escolas-rurais</b>.</li>
+          <li>Em <b>Permissions</b>, toque em <b>+ Add permissions</b>, marque <b>Contents</b> e <b>Issues</b>, e mude as duas para <b>Read and write</b>.</li>
+          <li>Toque em <b>Generate token</b> e copie o código (começa com github_pat_).</li>
+        </ol>
+      </details>
+      <label for="tok">Token do GitHub</label><input id="tok" type="password" autocomplete="off" placeholder="github_pat_…">
+      <label for="pwN">Crie uma senha (mínimo 6 caracteres)</label><input id="pwN" type="password" autocomplete="new-password">
+      <label for="pwN2">Repita a senha</label><input id="pwN2" type="password" autocomplete="new-password">
+      <button class="btn" id="bSalvar">Entrar</button>
+      <p class="msg" id="mNovo"></p>
     </div>
   </div>
-</header>
+</div>
 
 <style>
+header{background:var(--mata);color:#fff;padding:16px 0 14px}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header h1{font-size:24px;font-weight:800}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
-nav a{flex:none;text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut)}
-nav a[aria-current=page]{background:var(--mata);color:#fff}
-nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--ocre);outline-offset:2px}
-section{display:none;padding:28px 0 56px}section.on{display:block}
-.lead{color:var(--mut);margin:0 0 20px;max-width:75ch}
-.grid{display:grid;gap:16px}.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}.g4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.btn{border:0;background:var(--mata);color:#fff;border-radius:10px;padding:10px 16px;min-height:44px;font-weight:600;cursor:pointer}
-.btn.sec{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.min{min-height:36px;padding:6px 12px;font-size:14px}
-input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;width:100%}
-textarea{min-height:80px;resize:vertical}
-label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin-bottom:4px}
-.row{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
-.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--mata2);color:var(--ink)}
-.pill.ok{background:var(--mata);color:#fff}.pill.atn{background:var(--ocre);color:#1d1500}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:600}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding:6px 16px}
+nav button{flex:none;border:0;background:none;padding:10px 14px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mut);cursor:pointer}
+nav button[aria-current=true]{background:var(--mata);color:#fff}
+main{padding:20px 0 80px}
+#status{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:40;background:var(--ink);color:var(--bg);border-radius:999px;padding:8px 16px;font-size:14px}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
-
-<nav><div class="wrap" id="nav">
-  <a href="#visao">Visão geral</a><a href="#instituicoes">Secretarias</a><a href="#escolas">Escolas</a><a href="#campo">Campo</a><a href="#analise">Análise</a><a href="#escrita">Escrita</a><a href="#tarefas">Prazos e banca</a><a href="#recursos">Gastos e backup</a><a href="#producao">Produção</a><a href="#emails">E-mails</a><a href="#documentos">Documentos</a><a href="#teoria">Situação geográfica</a>
-</div></nav>
-
-<main class="wrap">
+<header><div class="wrap"><h1>Campo da tese</h1><button class="btn sec min" id="bTrancar" style="color:#fff;border-color:#ffffff55">Trancar</button></div></header>
+<nav><div class="wrap" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div id="status" role="status" hidden></div>
 
 <style>
-.pipe{display:grid;gap:10px}
-.prow{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:12px;align-items:center}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
-.steps i{height:12px;border-radius:4px;background:var(--line)}.steps i.f{background:var(--mata)}.steps i.c{background:var(--ocre)}
-.legend{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:12px;color:var(--mut);margin-left:calc(11em + 12px);margin-right:4.5em}
-.big{font-size:40px;font-weight:800;line-height:1}
-.munis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.slot{display:flex;gap:6px;margin-top:8px}.slot i{flex:1;height:36px;border-radius:8px;border:2px dashed var(--line)}.slot i.f{background:var(--mata);border-color:var(--mata)}
-@media(max-width:600px){.prow{grid-template-columns:1fr}.legend{display:none}}
-</style>
-<section id="visao">
-  <h2>Onde o campo está agora</h2>
-  <p class="lead">Primeiro passo: anuências e dados das quatro Secretarias e da SEEDUC-RJ até 31/03/2027. Com os dados de escolas e transporte, escolhem-se as duas escolas de cada município.</p>
-  <div class="grid" id="resumo" style="margin-bottom:16px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))"></div>
-  <div class="card">
-    <h3 style="margin-bottom:12px">Secretarias: caminho até a anuência notificada no CEP</h3>
-    <div class="legend"><span>Contato enviado</span><span>Processo em andamento</span><span>Dados recebidos</span><span>Anuência emitida</span><span>Notificada no CEP</span></div>
-    <div class="pipe" id="pipe"></div>
-  </div>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card">
-      <h3>Escolas selecionadas</h3>
-      <p class="mut small" style="margin:4px 0 0">Meta: duas por município, escolhidas por contraste de situação.</p>
-      <div class="munis" id="munis" style="margin-top:12px"></div>
-    </div>
-    <div class="card">
-      <h3>Entrevistas e oficinas</h3>
-      <div class="grid g4" style="margin-top:12px" id="kpis"></div>
-    </div>
-  </div>
-  <div class="card" style="margin-top:16px">
-    <h3>Cronograma aprovado pelo CEP</h3>
-    <div id="crono" style="margin-top:12px"></div>
-  </div>
-</section>
-
-<style>
-.inst{display:grid;gap:14px}
-.ihead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
-.flags{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 0}
-.flags label{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--ink);font-weight:500;margin:0;min-height:36px}
-.flags input{width:20px;height:20px;min-height:0}
-.hist{margin:8px 0 0;padding:0;list-style:none;font-size:14px}.hist li{padding:4px 0;border-top:1px solid var(--line)}.hist b{color:var(--mut);font-weight:600;margin-right:8px}
-.addh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;margin-top:8px}
-</style>
-<section id="instituicoes">
-  <h2>Secretarias e SEEDUC</h2>
-  <p class="lead">Cada mudança fica salva. Registre no histórico cada e-mail, ligação, número de processo e resposta.</p>
-  <div class="inst" id="inst"><p class="mut">Carregando…</p></div>
-</section>
-
-<style>
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-.tag{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:13px;cursor:pointer;min-height:32px}
-.tag[aria-pressed=true]{background:var(--mata);color:#fff;border-color:var(--mata)}
-.esc{display:grid;gap:12px}
-.score{display:flex;gap:4px}.score button{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}.score button.on{background:var(--ocre);color:#1d1500;border-color:var(--ocre)}
-details summary{cursor:pointer;font-weight:600}
-</style>
-<section id="escolas">
-  <h2>Escolas candidatas</h2>
-  <p class="lead">Cadastre as escolas rurais à medida que os dados chegarem. Marque o que torna cada situação interessante e a disposição da escola. Use os códigos (CAC1, GUA2, ITA1, MAG2…) em todos os registros de campo.</p>
-  <div class="row" style="margin-bottom:14px">
-    <div><label for="fMun">Município</label><select id="fMun"><option value="">Todos</option></select></div>
-    <div><label for="fStatus">Situação</label><select id="fStatus"><option value="">Todas</option></select></div>
-  </div>
-  <div class="card" style="margin-bottom:16px">
-    <h3>Mapa das candidatas</h3>
-    <p class="small mut" style="margin:4px 0 8px">Preencha latitude e longitude de cada escola (o Catálogo de Escolas do INEP traz as coordenadas). Quadrados: sedes municipais, em posição aproximada. A distância é em linha reta até a sede do próprio município.</p>
-    <svg id="mapa" role="img" aria-label="Posição das escolas candidatas e das sedes municipais" style="width:100%;height:380px;display:block"></svg>
-  </div>
-  <div class="esc" id="esc"></div>
-  <details class="card" style="margin-top:16px" id="novaEsc">
-    <summary>Cadastrar escola candidata</summary>
-    <div class="row" style="margin-top:12px">
-      <div><label for="eNome">Nome da escola</label><input id="eNome"></div>
-      <div><label for="eMun">Município</label><select id="eMun"></select></div>
-      <div><label for="eRede">Rede</label><select id="eRede"><option>Municipal</option><option>Estadual</option></select></div>
-      <div><label for="eInep">Código INEP</label><input id="eInep" inputmode="numeric"></div>
-      <div><label for="eCod">Código na pesquisa</label><input id="eCod" placeholder="ex.: CAC1"></div>
-    </div>
-    <div style="margin-top:12px"><button class="btn" id="eAdd">Adicionar escola</button> <span class="small mut" id="eMsg"></span></div>
-  </details>
-</section>
-
-<style>
-.steps2{display:flex;flex-wrap:wrap;gap:6px}
-.steps2 button{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;font-size:13px;cursor:pointer;min-height:36px}
-.steps2 button.on{background:var(--mata);color:#fff;border-color:var(--mata)}
-</style>
-<section id="campo">
-  <h2>Entrevistas, visitas e oficinas</h2>
-  <p class="lead">Somente códigos, nunca nomes. A tabela que liga códigos a pessoas fica no HD externo, como manda o protocolo. Cada atividade avança do agendamento à codificação.</p>
-  <div class="scroll"><table class="stack" id="atv"><thead><tr><th>Código</th><th>Tipo</th><th>Escola/Inst.</th><th>Data</th><th>Andamento</th><th></th></tr></thead><tbody></tbody></table></div>
-  <details class="card" style="margin-top:16px">
-    <summary>Registrar atividade</summary>
-    <div class="row" style="margin-top:12px">
-      <div><label for="aCod">Código</label><input id="aCod" placeholder="ex.: G-CAC-01, OF-ITA1"></div>
-      <div><label for="aTipo">Tipo</label><select id="aTipo"></select></div>
-      <div><label for="aLocal">Escola ou instituição (código)</label><input id="aLocal" placeholder="ex.: SME-MAG, CAC1"></div>
-      <div><label for="aData">Data</label><input id="aData" type="date"></div>
-    </div>
-    <div style="margin-top:12px"><button class="btn" id="aAdd">Registrar</button> <span class="small mut" id="aMsg"></span></div>
-  </details>
-  <div class="card" style="margin-top:16px">
-    <h3>Convenção de códigos e transcrição</h3>
-    <div class="grid g2" style="margin-top:10px">
-      <div class="small">
-        <p style="margin:0 0 6px"><b>Escolas:</b> CAC1, CAC2, GUA1, GUA2, ITA1, ITA2, MAG1, MAG2.</p>
-        <p style="margin:0 0 6px"><b>Gestores de Secretaria:</b> G-CAC-01, G-GUA-01, G-ITA-01, G-MAG-01; SEEDUC: G-EST-01 e G-EST-02.</p>
-        <p style="margin:0 0 6px"><b>Direções:</b> D-CAC1, D-ITA2…</p>
-        <p style="margin:0 0 6px"><b>Oficinas:</b> OF-CAC1… e, dentro de cada oficina, estudantes E01, E02… (ex.: OF-MAG1-E07).</p>
-        <p style="margin:0"><b>Arquivos:</b> AAAA-MM-DD_CODIGO_tipo (ex.: 2027-05-14_G-ITA-01_audio.mp3, 2027-05-14_G-ITA-01_transcricao.docx).</p>
-      </div>
-      <div class="small">
-        <p style="margin:0 0 6px"><b>Cabeçalho da transcrição:</b> código, data, local (genérico), duração, quem transcreveu, data da transcrição.</p>
-        <p style="margin:0 0 6px"><b>Marcações:</b> P: pesquisador; o código para o participante; [inaudível 00:12:31]; [risos]; [pausa]; [nome retirado]; [escola retirada].</p>
-        <p style="margin:0 0 6px"><b>Anonimização na própria transcrição:</b> trocar nomes de pessoas, escolas e localidades específicas por marcações.</p>
-        <p style="margin:0"><b>Guarda:</b> áudio do gravador → HD criptografado no mesmo dia → apagar do gravador → cópia no segundo dispositivo. Nada em nuvem.</p>
-      </div>
-    </div>
-  </div>
-  <div data-list="diario" style="margin-top:16px"></div>
-  <div data-list="inventario" style="margin-top:16px"></div>
-  <div data-list="calendario" style="margin-top:16px"></div>
-</section>
-
-<style>
-.grade{border-collapse:separate;border-spacing:3px}
-.grade th{font-size:12px;line-height:1.2;vertical-align:bottom;min-width:5.5em;border:0}
-.grade td{padding:0;border:0}
-.grade td.name{padding:6px 8px 6px 0;font-weight:600;font-size:14px;white-space:nowrap}
-.grade button{width:100%;min-width:5.5em;height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:12px;color:var(--ink)}
-.grade button.f1{background:color-mix(in srgb,var(--mata) 25%,var(--bg))}.grade button.f2{background:color-mix(in srgb,var(--mata) 55%,var(--bg))}.grade button.f3{background:var(--mata);color:#fff}
-.grade button.sel{outline:3px solid var(--ocre);outline-offset:1px}
-</style>
-<section id="analise">
-  <h2>Coleção de situações</h2>
-  <p class="lead">Cada escola nas linhas, cada concepção do Quadro 2 nas colunas. Clique numa célula e escreva a síntese e as referências (código e minuto, etapa da oficina, página do PPP). Não cole trechos de transcrição: eles ficam no HD. Quanto mais escura a célula, mais forte a evidência.</p>
-  <div class="card">
-    <div class="scroll"><table class="grade" id="grade"></table></div>
-    <p class="small mut" id="gradeNota" style="margin:8px 0 0"></p>
-  </div>
-  <div class="card" id="celEd" style="margin-top:16px;display:none">
-    <h3 id="celTit"></h3>
-    <p class="small mut" id="celDesc" style="margin:4px 0 10px"></p>
-    <div><label for="gSint">Síntese da situação</label><textarea id="gSint"></textarea></div>
-    <div class="row" style="margin-top:10px">
-      <div style="grid-column:span 2"><label for="gEvid">Referências das evidências</label><input id="gEvid" placeholder="ex.: G-ITA-01 00:23:10; OF-ITA1 etapa 3; PPP p. 12"></div>
-      <div><label for="gForca">Força da evidência</label><select id="gForca"><option value="0">Sem evidência</option><option value="1">Fraca</option><option value="2">Média</option><option value="3">Forte</option></select></div>
-    </div>
-    <div style="margin-top:12px"><button class="btn" id="gSalvar">Salvar célula</button> <button class="btn sec" id="gFechar">Fechar</button> <span class="small mut" id="gMsg"></span></div>
-  </div>
-  <div data-list="codigos" style="margin-top:16px"></div>
-</section>
-
-<style>
-.meter{height:14px;border-radius:6px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;background:var(--mata)}
-</style>
-<section id="escrita">
-  <h2>Escrita da tese</h2>
-  <p class="lead">Capítulos com meta de páginas, os objetivos específicos aprovados e o registro das orientações. Versão completa prevista para julho de 2028.</p>
-  <div class="card"><div id="escritaResumo"></div></div>
-  <div data-list="capitulos" style="margin-top:16px"></div>
-  <div data-list="objetivos" style="margin-top:16px"></div>
-  <div data-list="orientacoes" style="margin-top:16px"></div>
-</section>
-
-<style>
-.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.task input[type=checkbox]{width:22px;height:22px;min-height:0}
-.task.done span{text-decoration:line-through;color:var(--mut)}
+.lista{display:grid;gap:10px}
+.item{display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.item h3{font-size:16px;font-weight:600}
+.meta{font-size:13px;color:var(--mut);margin-top:4px}
+.barra{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:8px}.barra i{display:block;height:100%;background:var(--mata)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.chip{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--mata);color:#fff;border-color:var(--mata)}
+.big{font-size:38px;font-weight:800;line-height:1}
+.g{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.md{line-height:1.6;overflow-wrap:anywhere}.md table{border-collapse:collapse;display:block;overflow-x:auto;font-size:14px}.md th,.md td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.md pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre-wrap;position:relative}
+.md code{font-size:14px}.md blockquote{margin:0;padding:4px 12px;border-left:4px solid var(--ocre);color:var(--mut)}
+.md input[type=checkbox]{width:20px;height:20px;min-height:0;vertical-align:-4px;margin-right:6px}
+.md .task-list-item{list-style:none;margin-left:-1.4em}
+.md a{color:var(--mata);text-decoration-color:var(--ocre)}
+@media (prefers-color-scheme:dark){.md a{color:#9fd3b0}}
+.copiar{position:absolute;top:6px;right:6px}
+.coment{border-top:1px solid var(--line);padding:10px 0}
+.topo{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
 .late{color:var(--alerta);font-weight:700}
 </style>
-<section id="tarefas">
-  <h2>Prazos, marcos e banca</h2>
-  <p class="lead">Os grandes marcos até a defesa, as tarefas do dia a dia e a composição das bancas. Os relatórios parciais ao CEP são, no mínimo, semestrais.</p>
-  <div data-list="marcos" style="margin-bottom:16px"></div>
-  <h3 style="margin:8px 0 10px">Tarefas</h3>
-  <div class="card"><div id="tasks"></div></div>
-  <div class="card" style="margin-top:16px">
-    <div class="row">
-      <div style="grid-column:span 2"><label for="tTxt">Nova tarefa</label><input id="tTxt"></div>
-      <div><label for="tPrazo">Prazo</label><input id="tPrazo" type="date"></div>
-    </div>
-    <div style="margin-top:12px"><button class="btn" id="tAdd">Adicionar</button></div>
-  </div>
-  <div data-list="banca" style="margin-top:16px"></div>
-</section>
-
-<section id="recursos">
-  <h2>Gastos e cópias de segurança</h2>
-  <p class="lead">Os gastos contra o orçamento aprovado pelo CEP (R$ 5.010, recursos próprios) e o registro das cópias do HD criptografado. O ideal é uma cópia verificada por mês durante o campo.</p>
-  <div class="card"><h3>Orçamento aprovado e gasto até agora</h3><div id="orcamento" style="margin-top:12px"></div></div>
-  <div data-list="gastos" style="margin-top:16px"></div>
-  <div data-list="backups" style="margin-top:16px"></div>
-</section>
-
-<section id="producao">
-  <h2>Produção e devolutiva</h2>
-  <p class="lead">Artigos, eventos e capítulos que saem da pesquisa, e o que cada Secretaria e escola recebe na devolutiva de dezembro de 2028.</p>
-  <div data-list="producao"></div>
-  <div data-list="devolutiva" style="margin-top:16px"></div>
-</section>
-
-<style>
-.mail{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:16px}
-.mlist{display:grid;gap:6px;align-content:start}
-.mlist button{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:44px}
-.mlist button.on{background:var(--mata);color:#fff;border-color:var(--mata)}
-#mTexto{white-space:pre-wrap;font-family:inherit;font-size:15px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
-@media(max-width:700px){.mail{grid-template-columns:1fr}}
-</style>
-<section id="emails">
-  <h2>Modelos de e-mail</h2>
-  <p class="lead">Escolha o modelo e o destino. O texto se ajusta ao município e ao endereço da Secretaria. Copie e cole no seu e-mail institucional.</p>
-  <div class="mail">
-    <div class="mlist" id="mList"></div>
-    <div class="card">
-      <div class="row">
-        <div><label for="mDest">Destino</label><select id="mDest"></select></div>
-      </div>
-      <p class="small" style="margin:10px 0 0"><b>Para:</b> <span id="mPara"></span></p><p class="small mut" id="mParaDica" style="margin:2px 0 0"></p>
-      <p class="small" style="margin:4px 0 0"><b>Assunto:</b> <span id="mAss"></span></p>
-      <pre id="mTexto"></pre>
-      <button class="btn" id="mCopy">Copiar texto</button> <button class="btn sec" id="mCopyAss">Copiar assunto</button> <span class="small mut" id="mMsg"></span>
-    </div>
-  </div>
-  <div class="card" style="margin-top:16px"><label for="assin">Assinatura dos e-mails</label><textarea id="assin" placeholder="Atenciosamente,&#10;Seu nome&#10;Telefone · e-mail"></textarea><div style="margin-top:8px"><button class="btn" id="assinSalvar">Salvar assinatura</button> <span class="small mut">Fica no repositório privado, não no código do aplicativo.</span></div></div>
-  <div data-list="contatos" style="margin-top:16px"></div>
-</section>
-
-<style>
-.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.docs ul{margin:8px 0 0;padding:0;list-style:none}.docs li{padding:7px 0;border-top:1px solid var(--line)}
-.docs a{font-weight:600;text-decoration-color:var(--ocre);text-underline-offset:3px}
-</style>
-<section id="documentos">
-  <h2>Documentos</h2>
-  <p class="lead">Versões oficiais aprovadas pelo CEP e o kit de campo com o cabeçalho UFF/PosGeo. As declarações de anuência vão em papel timbrado de cada instituição, por isso ficam sem o cabeçalho da UFF.</p>
-  <div class="docs" id="docs"></div>
-  <div class="card" style="margin-top:16px"><h3>Este aparelho</h3><p class="small mut" style="margin:4px 0 10px">Os dados ficam em dados/painel.json no repositório privado tese-campo-escolas-rurais. Cada salvamento vira um commit, então dá para recuperar qualquer versão anterior pelo histórico do GitHub.</p><button class="btn sec" id="sair">Sair deste aparelho</button></div>
-</section>
-
-<style>
-.qd{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.qd .card h3{font-size:16px}.qd .card p{margin:6px 0 0;font-size:14px}
-.qd .ins{display:block;margin-top:8px;font-size:12px;color:var(--mut)}
-</style>
-<section id="teoria">
-  <h2>A situação geográfica como guia do campo</h2>
-  <p class="lead">A partir do Quadro 2 do artigo “Por uma análise da situação geográfica da(s) escola(s)”, que traduz as concepções de Damasco (2024) para a leitura das escolas. Cada concepção vira uma pergunta de campo e um critério de contraste na escolha das escolas. Não é para usar todas: são caminhos combináveis.</p>
-  <div class="qd" id="quadro"></div>
-</section>
-
-</main>
 
 <script>
 {
-const MUN=[["CAC","Cachoeiras de Macacu"],["GUA","Guapimirim"],["ITA","Itaboraí"],["MAG","Magé"]];
-const MUNN=Object.fromEntries(MUN);
-const ETAPAS=["Contato enviado","Processo em andamento","Dados recebidos","Anuência emitida","Notificada no CEP"];
-const ESTATUS=["Candidata","Contato feito","Visitada","Selecionada","Descartada"];
-const TIPOS=["Entrevista – gestor SME","Entrevista – SEEDUC","Entrevista – direção","Visita de reconhecimento","Oficina 9º ano"];
-const PASSOS=[["agendada","Agendada"],["termos","Termos ok"],["realizada","Realizada"],["hd","Áudio no HD"],["transcrita","Transcrita"],["revisada","Revisada"],["codificada","Codificada"]];
-const TAGS=["Perto da área urbanizada","Isolada","Polo de nucleação","Recebeu alunos de escola fechada","Transporte longo","Assentamento ou localização diferenciada","Oferta só até o 9º ano","Risco de fechamento","Alta matrícula","Baixa matrícula","Classificação contestável","Rota de saída para o Ensino Médio"];
-const CRONO=[["Anuências e solicitação de dados","2026-12-04","2027-03-31"],["Visitas de reconhecimento","2027-04-05","2027-07-30"],["Entrevistas com gestores","2027-04-05","2027-09-30"],["Oficinas com o 9º ano","2027-08-02","2027-11-30"],["Análise dos dados","2027-12-04","2028-03-31"],["Escrita da tese","2026-12-04","2028-07-31"],["Entrega e defesa","2028-10-30","2028-11-30"],["Devolutiva às redes e escolas","2028-12-10","2028-12-15"]];
-const CURTO=["Relação entre lugares","Natural","Político-geográfica","Ocupação humana","Limitação da ação","Convergência de atores","Novas situações","Tempo-espaço","Objetiva","Subjetiva","Intersubjetiva","Pesquisador"];
-const SEDES={CAC:[-22.4658,-42.6528],GUA:[-22.5347,-42.9895],ITA:[-22.7444,-42.8594],MAG:[-22.6528,-43.0406]};
-const ORC=[["Transporte",2000],["Alimentação do pesquisador",600],["Lanche das oficinas",960],["Material das oficinas",400],["Impressão",400],["Gravador, cartão e HD",250],["Ressarcimento a participantes",400]];
-const REDES=["SME Cachoeiras de Macacu","SME Guapimirim","SME Itaboraí","SME Magé","SEEDUC-RJ"];
-/* listas genéricas: [campo, rótulo, tipo, opções, inline] */
-const L={
- diario:{t:"Diário de campo",add:"Nova entrada",sort:["data",-1],f:[["data","Data","date"],["local","Escola ou instituição (código)","text"],["tipo","Tipo","select",["Visita","Entrevista","Oficina","Reunião","Outro"]],["texto","Registro","textarea"],["conc","Concepções que apareceram","tags",CURTO]],c:["data","local","tipo","texto","conc"],nota:"Sem nomes de participantes: use os códigos."},
- inventario:{t:"Dados e documentos recebidos",add:"Registrar documento",sort:["recebido",-1],f:[["doc","Documento","text"],["tipo","Tipo","select",["PPP","Lista de escolas","Transporte escolar","Normativa","Dados do Censo","Anuência","Outro"]],["origem","De onde veio","text"],["recebido","Recebido em","date"],["local","Onde está guardado (pasta do HD)","text"],["obs","Observações","textarea"]],c:["doc","tipo","origem","recebido","local"]},
- calendario:{t:"Calendário letivo das redes",add:"Registrar período",sort:["inicio",1],f:[["rede","Rede","select",REDES],["evento","Evento","text"],["inicio","Início","date"],["fim","Fim","date"],["obs","Observações","text"]],c:["rede","evento","inicio","fim"],nota:"Provas, conselhos de classe, recessos e eventos: evite marcar oficinas nesses períodos."},
- codigos:{t:"Livro de códigos",add:"Novo código",sort:["codigo",1],f:[["codigo","Código","text"],["categoria","Categoria","select",[...CURTO,"Roteiro A","Roteiro B","Emergente"]],["definicao","Definição (quando usar)","textarea"],["origem","Origem","text"],["exemplo","Referência de exemplo","text"]],c:["codigo","categoria","definicao","exemplo"],nota:"Mesmos códigos em todas as transcrições. Exemplos só por referência (código e minuto)."},
- capitulos:{t:"Capítulos",add:"Novo capítulo",sort:["ordem",1],f:[["ordem","Ordem","number"],["titulo","Título","text"],["status","Situação","select",["Planejado","Rascunho","Com a orientadora","Revisado","Fechado"],1],["paginas","Páginas escritas","number"],["meta","Meta de páginas","number"],["objetivos","Objetivos e dados que usa","text"],["notas","Notas","textarea"]],c:["ordem","titulo","status","paginas","meta"]},
- objetivos:{t:"Objetivos específicos (projeto aprovado)",add:"Novo objetivo",sort:["ordem",1],f:[["ordem","Nº","number"],["texto","Objetivo","textarea"],["status","Situação","select",["Não iniciado","Dados em coleta","Em análise","Escrito"],1],["capitulo","Capítulo","text"],["dados","Dados que respondem","text"]],c:["ordem","texto","status","capitulo","dados"]},
- orientacoes:{t:"Orientações",add:"Registrar orientação",sort:["data",-1],f:[["data","Data","date"],["pauta","Pauta","textarea"],["decisoes","Decisões","textarea"],["proximos","Próximos passos","textarea"],["prazo","Prazo combinado","date"]],c:["data","pauta","decisoes","proximos","prazo"]},
- marcos:{t:"Marcos até a defesa",add:"Novo marco",sort:["data",1],f:[["titulo","Marco","text"],["data","Data","date"],["tipo","Tipo","select",["Tese","Campo","CEP","PPG","Banca"]],["status","Situação","select",["Pendente","Feito"],1],["notas","Notas","text"]],c:["data","titulo","tipo","status","notas"]},
- banca:{t:"Bancas",add:"Adicionar membro",sort:["etapa",1],f:[["nome","Nome","text"],["instituicao","Instituição","text"],["etapa","Banca","select",["Qualificação","Defesa","Qualificação e defesa"]],["papel","Papel","select",["Orientadora","Titular interno","Titular externo","Suplente interno","Suplente externo"]],["convite","Convite","select",["Não convidado","Convidado","Aceitou","Recusou"],1],["contato","Contato","text"],["obs","Observações","text"]],c:["nome","instituicao","etapa","papel","convite"]},
- gastos:{t:"Gastos registrados",add:"Registrar gasto",sort:["data",-1],f:[["data","Data","date"],["item","Item do orçamento","select",ORC.map(o=>o[0])],["valor","Valor (R$)","money"],["nota","Descrição","text"]],c:["data","item","valor","nota"]},
- backups:{t:"Cópias de segurança",add:"Registrar cópia",sort:["data",-1],f:[["data","Data","date"],["oque","O que foi copiado","text"],["verif","Cópia verificada?","select",["Sim","Não"]],["obs","Observações","text"]],c:["data","oque","verif","obs"]},
- producao:{t:"Produção acadêmica",add:"Novo trabalho",sort:["prazo",1],f:[["titulo","Título","text"],["tipo","Tipo","select",["Artigo","Evento","Capítulo","Livro","Outro"]],["veiculo","Revista, evento ou livro","text"],["status","Situação","select",["Ideia","Escrita","Submetido","Em revisão","Aceito","Publicado"],1],["prazo","Prazo","date"],["link","Link (https)","text"],["obs","Observações","text"]],c:["titulo","tipo","veiculo","status","prazo"]},
- contatos:{t:"Contatos",add:"Novo contato",sort:["ordem",1],f:[["instituicao","Instituição ou pessoa","text"],["email","E-mail","text"],["telefone","Telefone","text"],["obs","Observações","text"],["ordem","Ordem","number"]],c:["instituicao","email","telefone","obs"]},
- devolutiva:{t:"Devolutiva (dez/2028)",add:"Novo destino",sort:["destino",1],f:[["destino","Destino","text"],["material","Material","text"],["formato","Formato","select",["Apresentação","Relatório","Cartilha ou mapa","Oficina","Outro"]],["status","Situação","select",["A planejar","Em produção","Pronto","Entregue"],1],["data","Data","date"]],c:["destino","material","formato","status","data"]}
-};
-const Q=i=>{const q=(S.quadro||[]).find(x=>+x.ordem===i+1);return q?[q.titulo,q.texto||"",q.campo||""]:[CURTO[i],"",""]};
-const ass=()=>{const c=(S.config||[]).find(x=>x.id==="assinatura");return c?.texto||"Atenciosamente,\n[configure sua assinatura na aba E-mails]"};
-const MAILS=[
-{id:"sme1",nome:"1. Primeiro contato com a Secretaria Municipal de Educação",ass:"Pesquisa de doutorado (UFF) – solicitação de anuência e de dados da rede municipal",dest:"sme",para:"Para: e-mail principal da SME (com cópia para o alternativo)",txt:(m)=>`Prezado(a) Secretário(a) Municipal de Educação de ${m||"[município]"},
-
-Meu nome é João Victor Gaspar Martins, sou doutorando do Programa de Pós-Graduação em Geografia da Universidade Federal Fluminense (POSGEO/UFF) e professor da rede pública em Cachoeiras de Macacu.
-
-Encaminho, em anexo, o ofício de solicitação de anuência para a pesquisa “A dinâmica espacial das escolas rurais na interface urbano-rural: entre as políticas educacionais, os processos e os sujeitos em formação”, aprovada pelo Comitê de Ética em Pesquisa da UFF (CAAE 00751226.8.0000.8160, Parecer nº 8.925.638).
-
-Nesta primeira etapa, a pesquisa precisa de informações gerais sobre as escolas da rede (classificação urbana ou rural, localização e etapas ofertadas), sobre escolas rurais desativadas ou nucleadas e dados agregados do transporte escolar rural, sem nenhum dado nominal de estudantes. É a partir da análise desses dados que serão escolhidas as duas escolas do município que participarão do trabalho de campo, e essa escolha será informada à Secretaria antes de qualquer atividade nas escolas.
-
-Seguem também a carta de apresentação da orientadora, o parecer do CEP, a apresentação do projeto, os instrumentos aprovados, as declarações e o modelo de Declaração de Anuência, para emissão em papel timbrado da Secretaria.
-
-Peço, por gentileza, a indicação do setor ou da pessoa responsável por dar andamento ao pedido. Se preferirem, posso apresentar a pesquisa pessoalmente ou por videoconferência.
-
-${ass()}`},
-{id:"seeduc",nome:"2. Envio do requerimento à SEEDUC-RJ",ass:"Requerimento de autorização para pesquisa de doutorado (UFF) – rede estadual",dest:"seeduc",para:"Para: as três Diretorias Regionais (Serrana II, Metropolitana II e Metropolitana V), em um único e-mail",txt:(m)=>`Prezados(as),
-
-Meu nome é João Victor Gaspar Martins, sou doutorando do Programa de Pós-Graduação em Geografia da Universidade Federal Fluminense (POSGEO/UFF).
-
-Encaminho o requerimento de autorização para a pesquisa “A dinâmica espacial das escolas rurais na interface urbano-rural: entre as políticas educacionais, os processos e os sujeitos em formação”, aprovada pelo Comitê de Ética em Pesquisa da UFF (CAAE 00751226.8.0000.8160, Parecer nº 8.925.638), nos municípios de Cachoeiras de Macacu, Guapimirim, Itaboraí e Magé.
-
-A pesquisa tem duas etapas. Na primeira, solicito os dados gerais de todas as unidades estaduais desses municípios, rurais e urbanas, sem dados nominais de estudantes. Na segunda, a partir da análise desses dados, serão selecionadas as escolas estaduais rurais que participarão do trabalho de campo, e a seleção será informada à Secretaria e às Diretorias Regionais antes de qualquer atividade nas escolas.
-
-Seguem anexos todos os documentos solicitados pela Secretaria (itens I a IX). Em 2026 foi aberto o processo SEI-030001/063765/2026, referente a uma primeira solicitação feita antes da aprovação ética, que não teve continuidade. Peço, por favor, orientação sobre o melhor procedimento: dar andamento àquele processo ou abrir um novo com a documentação completa. Peço também que me informem se este pedido deve ser encaminhado a outro setor da Secretaria.
-
-${ass()}`},
-{id:"cobra",nome:"3. Retomada após 15 dias sem resposta",ass:"Retomada – solicitação de anuência para pesquisa de doutorado (UFF)",dest:"todos",para:"Para: o mesmo destinatário do primeiro envio (reenviar os anexos)",txt:(m)=>`Prezados(as),
-
-Retomo o contato sobre a solicitação de anuência e de dados enviada em __/__/____ para a pesquisa de doutorado “A dinâmica espacial das escolas rurais na interface urbano-rural: entre as políticas educacionais, os processos e os sujeitos em formação” (UFF, CAAE 00751226.8.0000.8160), referente à rede de [município/rede estadual].
-
-Como o trabalho de campo precisa ocorrer no ano letivo de 2027, gostaria de saber se o pedido já foi encaminhado e se há algum documento adicional que eu possa providenciar. Se houver um número de processo, agradeço se puderem me informar.
-
-Reenvio os documentos em anexo, por segurança.
-
-${ass()}`},
-{id:"receb",nome:"4. Confirmação de recebimento (dados ou anuência)",ass:"Agradecimento – pesquisa de doutorado (UFF)",dest:"todos",para:"Para: a pessoa ou setor que respondeu",txt:(m)=>`Prezado(a) [nome],
-
-Agradeço o envio [da Declaração de Anuência / dos dados solicitados], recebido em __/__/____.
-
-[Se for a anuência:] A declaração será registrada no Comitê de Ética em Pesquisa da UFF, como prevê o protocolo aprovado. O próximo passo é a análise dos dados das escolas e, depois, a indicação do(a) gestor(a) para a entrevista. Volto a fazer contato quando as escolas forem selecionadas, antes de qualquer atividade nelas.
-
-[Se forem os dados:] Caso surja alguma dúvida na leitura dos dados, posso entrar em contato novamente com o setor?
-
-${ass()}`},
-{id:"agenda",nome:"5. Agendamento de entrevista com gestor(a)",ass:"Agendamento de entrevista – pesquisa de doutorado (UFF)",dest:"todos",para:"Para: o(a) gestor(a) indicado(a) pela Secretaria (anexar o TCLE dos gestores)",txt:(m)=>`Prezado(a) [nome],
-
-Agradeço a indicação da Secretaria [de Educação de município / de Estado de Educação] para participar da pesquisa “A dinâmica espacial das escolas rurais na interface urbano-rural: entre as políticas educacionais, os processos e os sujeitos em formação” (UFF, CAAE 00751226.8.0000.8160).
-
-A entrevista é individual, dura de 40 a 60 minutos e pode ser presencial ou por videoconferência, como for melhor para você. As perguntas tratam da sua trajetória, dos critérios de classificação das escolas, da organização das escolas rurais e do transporte escolar. A participação é voluntária, e seu nome e cargo não serão divulgados.
-
-Envio em anexo o Termo de Consentimento (TCLE) para leitura prévia. Teria disponibilidade em algum destes horários?
-- ____
-- ____
-- ____
-
-${ass()}`},
-{id:"escola",nome:"6. Primeiro contato com a direção da escola selecionada",ass:"Pesquisa de doutorado (UFF) – apresentação à direção",dest:"todos",para:"Para: e-mail da escola (anexar a anuência da Secretaria, o parecer do CEP e os roteiros)",txt:(m)=>`Prezada direção,
-
-Meu nome é João Victor Gaspar Martins, sou doutorando em Geografia na Universidade Federal Fluminense e professor da rede pública. A Secretaria [de Educação de município / de Estado de Educação] autorizou a pesquisa “A dinâmica espacial das escolas rurais na interface urbano-rural: entre as políticas educacionais, os processos e os sujeitos em formação” (CAAE 00751226.8.0000.8160), e a escola foi uma das selecionadas.
-
-Gostaria de agendar uma visita breve para apresentar a pesquisa, conhecer a escola e, se possível, receber uma cópia do Projeto Político-Pedagógico. Depois, combinaríamos com a coordenação uma entrevista com a direção e uma oficina com a turma do 9º ano, de cerca de 1h30, somente com estudantes autorizados pelos responsáveis.
-
-Envio em anexo a anuência da Secretaria, o parecer do Comitê de Ética e os roteiros. Qual seria o melhor dia e horário para a visita?
-
-${ass()}`}
-];
-const ESC=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const OWNER="joaogaspar1409",REPO="tese-campo-escolas-rurais",R=`https://api.github.com/repos/${OWNER}/${REPO}`,WEB=`https://github.com/${OWNER}/${REPO}`;
 const $=id=>document.getElementById(id);
-const hoje=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
-const pd=s=>{if(!s)return null;const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
-const fd=s=>{const d=pd(s);return d?d.toLocaleDateString("pt-BR"):""};
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const ESC=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fd=s=>s?new Date(s).toLocaleDateString("pt-BR",{timeZone:"UTC"}):"";
+let TOK=null,lastHidden=0;
+const S={issues:[],ms:[],labels:{},tab:"inicio",filtro:"",view:null};
 
-const S={inst:[],esc:[],atv:[],tar:[],grade:[],links:[],quadro:[],config:[],tab:"visao",mail:"sme1",dest:"",edit:{},cel:null};
-for(const k in L)S[k]=[];
-let db=null,offline=false;
+/* ---------- cofre: token cifrado com a senha ---------- */
+const enc=new TextEncoder(),dec=new TextDecoder();
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function chave(pw,salt){const k=await crypto.subtle.importKey("raw",enc.encode(pw),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:250000,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function guardar(tok,pw){const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:"AES-GCM",iv},await chave(pw,salt),enc.encode(tok));localStorage.setItem("cofre",JSON.stringify({s:b64(salt),i:b64(iv),c:b64(c)}))}
+async function abrir(pw){const v=JSON.parse(localStorage.getItem("cofre"));const p=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(v.i)},await chave(pw,unb64(v.s)),unb64(v.c));return dec.decode(p)}
+function temCofre(){try{return !!localStorage.getItem("cofre")}catch(e){return false}}
+function trancar(){TOK=null;S.issues=[];$("main").innerHTML="";$("trava").hidden=false;$("tSenha").hidden=!temCofre();$("tNovo").hidden=temCofre();$("pw1").value="";setTimeout(()=>($("tSenha").hidden?$("tok"):$("pw1")).focus(),50)}
+$("bAbrir").onclick=async()=>{$("mAbrir").textContent="Abrindo…";try{TOK=await abrir($("pw1").value)}catch(e){$("mAbrir").textContent="Senha incorreta.";return}$("pw1").value="";$("mAbrir").textContent="";entrar()};
+$("pw1").addEventListener("keydown",e=>{if(e.key==="Enter")$("bAbrir").click()});
+$("bEsqueci").onclick=()=>{if($("bEsqueci").dataset.c!=="1"){$("bEsqueci").dataset.c="1";$("bEsqueci").textContent="Toque de novo para apagar o acesso deste aparelho e cadastrar de novo";return}localStorage.removeItem("cofre");$("bEsqueci").dataset.c="";$("bEsqueci").textContent="Esqueci a senha";trancar()};
+$("bSalvar").onclick=async()=>{
+  const t=$("tok").value.trim(),a=$("pwN").value,b=$("pwN2").value,m=$("mNovo");
+  if(!t){m.textContent="Cole o token.";return}if(a.length<6){m.textContent="A senha precisa de pelo menos 6 caracteres.";return}if(a!==b){m.textContent="As senhas não conferem.";return}
+  m.textContent="Conferindo o acesso…";
+  const r=await fetch(R,{headers:{Authorization:"Bearer "+t,Accept:"application/vnd.github+json"}}).catch(()=>null);
+  if(!r||!r.ok){m.textContent="Não consegui abrir o repositório com esse token. Confira se ele dá acesso a tese-campo-escolas-rurais.";return}
+  await guardar(t,a);TOK=t;["tok","pwN","pwN2"].forEach(i=>$(i).value="");m.textContent="";entrar();
+};
+$("bTrancar").onclick=trancar;
+document.addEventListener("visibilitychange",()=>{if(document.hidden)lastHidden=Date.now();else if(TOK&&Date.now()-lastHidden>3*60*1000)trancar()});
 
-/* ---------- armazenamento ---------- */
-const LS="campo-tese-local";
-const COL={inst:"inst",esc:"escolas",atv:"atividades",tar:"tarefas",grade:"grade",links:"links",quadro:"quadro",config:"config"};
-for(const k in L)COL[k]=k;
-function lsLoad(){try{return JSON.parse(localStorage.getItem(LS)||"{}")}catch(e){return {}}}
-function lsSave(){try{const o={};for(const k in COL)o[k]=S[k];localStorage.setItem(LS,JSON.stringify(o))}catch(e){}}
-/* ---------- GitHub como banco de dados ---------- */
-const GH={owner:"joaogaspar1409",repo:"tese-campo-escolas-rurais",path:"dados/painel.json",branch:"main"};
-let tok=null,sha=null,dirty={},saving=false,tSave=null;
-try{tok=localStorage.getItem("gh-token");dirty=JSON.parse(localStorage.getItem("gh-dirty")||"{}")}catch(e){}
-const API=()=>`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
-const HDR=()=>({Authorization:"Bearer "+tok,Accept:"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"});
-const b64d=c=>new TextDecoder().decode(Uint8Array.from(atob(c.replace(/\s/g,"")),ch=>ch.charCodeAt(0)));
-const b64e=str=>{const u=new TextEncoder().encode(str);let s="";for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode(...u.subarray(i,i+32768));return btoa(s)};
-function guardarDirty(){try{localStorage.setItem("gh-dirty",JSON.stringify(dirty))}catch(e){}}
-function status(t,erro){const e=$("salvo");e.textContent=t;e.dataset.erro=erro?"1":"";e.hidden=!t}
-async function baixar(){
-  const r=await fetch(API()+"?ref="+GH.branch+"&t="+Date.now(),{headers:HDR(),cache:"no-store"});
-  if(r.status===404)return {sha:null,col:{}};
-  if(r.status===401||r.status===403){const e=new Error("auth");e.auth=true;throw e}
-  if(!r.ok)throw new Error("http "+r.status);
-  const j=await r.json();const d=JSON.parse(b64d(j.content));return {sha:j.sha,col:d.colecoes||{}};
+/* ---------- GitHub ---------- */
+async function gh(path,{method="GET",body,accept="application/vnd.github+json"}={}){
+  const r=await fetch(path.startsWith("http")?path:R+path,{method,headers:{Authorization:"Bearer "+TOK,Accept:accept,"X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+  if(r.status===401){status("O token expirou ou foi revogado. Cadastre outro em “Esqueci a senha”.",1);throw new Error("401")}
+  if(!r.ok){const t=await r.text();throw new Error(r.status+" "+t.slice(0,200))}
+  const ct=r.headers.get("content-type")||"";return ct.includes("json")?r.json():r.text();
 }
-function aplicar(col){for(const k in COL)S[k]=Array.isArray(col[COL[k]])?col[COL[k]].slice():[];for(const k in dirty)for(const id in dirty[k]){S[k]=S[k].filter(x=>x.id!==id);if(dirty[k][id])S[k].push(dirty[k][id])}}
-async function salvar(k,item){
-  const i=S[k].findIndex(x=>x.id===item.id); if(i<0)S[k].push(item); else S[k][i]=item;
-  (dirty[k]=dirty[k]||{})[item.id]=item;guardarDirty();lsSave();render();agendar();
-}
-async function apagar(k,id){
-  S[k]=S[k].filter(x=>x.id!==id);(dirty[k]=dirty[k]||{})[id]=null;guardarDirty();lsSave();render();agendar();
-}
-function agendar(){status("Alterações não salvas…");clearTimeout(tSave);tSave=setTimeout(enviar,2500)}
-async function enviar(tent=0){
-  if(saving){agendar();return}if(!Object.keys(dirty).length||!tok)return;
-  saving=true;status("Salvando no GitHub…");const lote=JSON.parse(JSON.stringify(dirty));
+let tStatus;function status(t,fica){const e=$("status");e.textContent=t;e.hidden=!t;clearTimeout(tStatus);if(t&&!fica)tStatus=setTimeout(()=>e.hidden=true,2500)}
+async function carregar(){
+  status("Carregando…",1);
   try{
-    const base=await baixar(),col=base.col;
-    for(const k in lote){const n=COL[k];let arr=Array.isArray(col[n])?col[n]:[];for(const id in lote[k]){arr=arr.filter(x=>x.id!==id);if(lote[k][id])arr.push(lote[k][id])}col[n]=arr}
-    const corpo={message:"Painel: atualização "+new Date().toLocaleString("pt-BR"),content:b64e(JSON.stringify({versao:1,atualizado:new Date().toISOString(),colecoes:col},null,1)),branch:GH.branch};
-    if(base.sha)corpo.sha=base.sha;
-    const r=await fetch(API(),{method:"PUT",headers:{...HDR(),"Content-Type":"application/json"},body:JSON.stringify(corpo)});
-    if((r.status===409||r.status===422)&&tent<2){saving=false;return enviar(tent+1)}
-    if(r.status===401||r.status===403){saving=false;status("Sem permissão para salvar: confira o token.",1);return}
-    if(!r.ok)throw new Error("http "+r.status);
-    sha=(await r.json()).content.sha;
-    for(const k in lote)for(const id in lote[k])if(dirty[k]&&JSON.stringify(dirty[k][id])===JSON.stringify(lote[k][id]))delete dirty[k][id];
-    for(const k in dirty)if(!Object.keys(dirty[k]).length)delete dirty[k];
-    guardarDirty();aplicar(col);lsSave();render();
-    status(Object.keys(dirty).length?"Alterações não salvas…":"Salvo no GitHub às "+new Date().toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"}));
-    if(Object.keys(dirty).length)agendar();
-  }catch(e){status(navigator.onLine?"Não foi possível salvar agora. Tentando de novo…":"Sem internet: as mudanças ficam guardadas neste aparelho e sobem quando a conexão voltar.",1);setTimeout(()=>{saving=false;enviar()},15000);return}
-  saving=false;
+    const [is,ms,lb]=await Promise.all([gh("/issues?state=all&per_page=100&sort=updated"),gh("/milestones?state=all&sort=due_on&direction=asc&per_page=100"),gh("/labels?per_page=100")]);
+    S.issues=is.filter(i=>!i.pull_request);S.ms=ms;S.labels=Object.fromEntries(lb.map(l=>[l.name,l.color]));status("");
+  }catch(e){status("Não foi possível carregar. Confira a internet.",1)}
+  render();
 }
-function aviso(t){const a=$("aviso");a.textContent=t;a.style.display=t?"block":"none"}
+function entrar(){$("trava").hidden=true;carregar()}
 
-/* ---------- visão geral ---------- */
-function renderTopo(){
-  const h=hoje();let alvo={d:"2027-03-31",t:"prazo das anuências"};
-  if(pd(alvo.d)<h){const m=S.marcos.filter(m=>m.status!=="Feito"&&m.data&&pd(m.data)>=h).sort((a,b)=>a.data<b.data?-1:1)[0];alvo=m?{d:m.data,t:m.titulo}:{d:"2028-11-30",t:"prazo da defesa"}}
-  const n=Math.max(0,Math.round((pd(alvo.d)-h)/864e5));
-  $("dias").textContent=n;
-  $("diasTxt").textContent=`dias até ${fd(alvo.d)}: ${alvo.t}`;
-  const pend=[...S.tar.filter(t=>!t.feito).map(t=>({d:t.prazo,t:t.t})),...S.marcos.filter(m=>m.status!=="Feito"&&m.data).map(m=>({d:m.data,t:m.titulo}))].sort((a,b)=>(a.d||"9")<(b.d||"9")?-1:1).slice(0,3);
-  $("proximas").innerHTML=pend.length?pend.map(t=>`<div><em>${ESC(fd(t.d)||"sem prazo")}</em><span>${ESC(t.t)}</span></div>`).join(""):`<div><span>Nenhuma tarefa pendente.</span></div>`;
-}
-function renderResumo(){
-  const pg=S.capitulos.reduce((s,c)=>s+(+c.paginas||0),0),meta=S.capitulos.reduce((s,c)=>s+(+c.meta||0),0);
-  const gasto=S.gastos.reduce((s,g)=>s+(+g.valor||0),0);
-  const ult=S.backups.filter(b=>b.data).sort((a,b)=>a.data<b.data?1:-1)[0];
-  const dias=ult?Math.round((hoje()-pd(ult.data))/864e5):null;
-  const prox=S.marcos.filter(m=>m.status!=="Feito"&&m.data&&pd(m.data)>=hoje()).sort((a,b)=>a.data<b.data?-1:1)[0];
-  const cel=S.grade.filter(g=>(+g.forca||0)>0).length;
-  const it=[["Tese escrita",meta?`${pg} / ${meta} p.`:`${pg} p.`,meta?"páginas sobre a meta":"cadastre os capítulos e as metas",""],
-   ["Gasto do orçamento",brl(gasto),`de R$ 5.010,00 (${Math.round(gasto/5010*100)}%)`,gasto>5010?"late":""],
-   ["Última cópia do HD",ult?(dias===0?"hoje":`há ${dias} dias`):"nenhuma",ult?fd(ult.data):"registre a primeira",dias!==null&&dias>30?"late":""],
-   ["Coleção de situações",`${cel} / ${8*12}`,"células com evidência",""],
-   ["Próximo marco",prox?fd(prox.data):"—",prox?prox.titulo:"sem marcos pendentes",""]];
-  $("resumo").innerHTML=it.map(([l,v,s,c])=>`<div class="card"><div class="small mut">${l}</div><div class="big ${c}" style="font-size:30px;margin:4px 0">${ESC(v)}</div><div class="small mut">${ESC(s)}</div></div>`).join("");
-}
-const brl=v=>"R$ "+(+v||0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
-function renderVisao(){
-  $("pipe").innerHTML=S.inst.length?S.inst.map(i=>{const e=i.etapa??-1;return `<div class="prow"><b>${ESC(i.nome)}</b><div class="steps" role="img" aria-label="${ESC(i.nome)}: ${e<0?"não contatada":ESC(ETAPAS[e])}">${ETAPAS.map((_,k)=>`<i class="${k<e?"f":k===e?"c":""}"></i>`).join("")}</div><span class="pill ${e>=3?"ok":e>=0?"atn":""}">${e<0?"Não contatada":ESC(ETAPAS[e])}</span></div>`}).join(""):`<p class="mut">As instituições aparecem aqui quando a lista carregar.</p>`;
-  $("munis").innerHTML=MUN.map(([c,n])=>{const sel=S.esc.filter(e=>e.mun===c&&e.status==="Selecionada").length,cand=S.esc.filter(e=>e.mun===c&&e.status!=="Descartada").length;return `<div><b>${n}</b><div class="small mut">${cand} candidata(s)</div><div class="slot"><i class="${sel>0?"f":""}"></i><i class="${sel>1?"f":""}"></i></div></div>`}).join("");
-  const cnt=p=>S.atv.filter(a=>a.passos?.[p]).length,ent=S.atv.filter(a=>a.tipo?.startsWith("Entrevista")).length,of=S.atv.filter(a=>a.tipo==="Oficina 9º ano").length;
-  $("kpis").innerHTML=[["Entrevistas registradas",ent+" / 14"],["Oficinas registradas",of+" / 8"],["Realizadas",cnt("realizada")],["Transcritas",cnt("transcrita")]].map(([l,v])=>`<div><div class="big">${ESC(v)}</div><div class="small mut">${l}</div></div>`).join("");
-  const ini=pd("2026-12-01"),fim=pd("2028-12-31"),tot=fim-ini,h=hoje(),pos=Math.max(0,Math.min(100,(h-ini)/tot*100));
-  $("crono").innerHTML=CRONO.map(([n,a,b])=>{const l=(pd(a)-ini)/tot*100,w=Math.max(1.2,(pd(b)-pd(a))/tot*100);return `<div style="display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:10px;align-items:center;margin:6px 0"><span class="small">${n}<br><span class="mut">${fd(a)} – ${fd(b)}</span></span><div style="position:relative;height:16px;background:var(--line);border-radius:6px"><i style="position:absolute;left:${l}%;width:${w}%;top:0;bottom:0;background:${pd(b)<h?"var(--mut)":"var(--mata)"};border-radius:6px"></i><i style="position:absolute;left:${pos}%;top:-4px;bottom:-4px;width:2px;background:var(--ocre)"></i></div></div>`}).join("")+`<p class="small mut" style="margin:8px 0 0">A linha amarela marca hoje. Escala de dez/2026 a dez/2028.</p>`;
-}
+/* ---------- utilidades de issue ---------- */
+const labs=i=>i.labels.map(l=>l.name);
+const tem=(i,...ls)=>labs(i).some(l=>ls.includes(l));
+function progresso(body){const t=(body||"").match(/^\s*[-*] \[( |x|X)\]/gm)||[];const f=t.filter(x=>/\[[xX]\]/.test(x)).length;return {f,t:t.length}}
+const pill=n=>`<span class="pill" style="background:#${ESC(S.labels[n]||"5b6b62")}">${ESC(n)}</span>`;
+function itemHTML(i){const p=progresso(i.body);return `<button class="item" data-n="${i.number}"><h3>${i.state==="closed"?"✓ ":""}${ESC(i.title)}</h3><div class="meta">${labs(i).map(pill).join("")}${i.milestone?` · ${ESC(i.milestone.title)}`:""}${i.comments?` · ${i.comments} coment.`:""}</div>${p.t?`<div class="barra" aria-label="${p.f} de ${p.t} etapas"><i style="width:${p.f/p.t*100}%"></i></div><div class="meta">${p.f} de ${p.t} etapas</div>`:""}</button>`}
 
-/* ---------- instituições ---------- */
-function renderInst(){
-  const box=$("inst");
-  if(!S.inst.length){box.innerHTML=`<p class="mut">Nenhuma instituição cadastrada ainda.</p>`;return}
-  for(const i of S.inst){
-    let el=box.querySelector(`[data-id="${CSS.escape(i.id)}"]`);
-    if(!el){el=document.createElement("div");el.className="card";el.dataset.id=i.id;box.appendChild(el)}
-    if(el.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")continue;
-    const f=i.flags||{};
-    el.innerHTML=`<div class="ihead"><h3>${ESC(i.nome)}</h3><span class="small mut">${ESC(i.email||"")}${i.email2?" · "+ESC(i.email2):""}</span></div>
-    ${i.obs?`<p class="small mut" style="margin:6px 0 0">${ESC(i.obs)}</p>`:""}
-    <div class="row" style="margin-top:12px">
-      <div><label>Etapa</label><select data-k="etapa"><option value="-1">Não contatada</option>${ETAPAS.map((e,k)=>`<option value="${k}" ${i.etapa===k?"selected":""}>${e}</option>`).join("")}</select></div>
-      <div><label>Nº do processo</label><input data-k="processo" value="${ESC(i.processo||"")}"></div>
-      <div><label>Próxima ação</label><input data-k="proxima" value="${ESC(i.proxima||"")}"></div>
-      <div><label>Até</label><input type="date" data-k="prazo" value="${ESC(i.prazo||"")}"></div>
-    </div>
-    <div class="flags">${[["ofic","Ofício enviado"],["escolas","Lista de escolas recebida"],["transp","Dados de transporte recebidos"],["normas","Normativas recebidas"],["anuencia","Anuência assinada"],["entrev","Entrevistado indicado"],["notif","Notificada na Plataforma Brasil"]].map(([k,l])=>`<label><input type="checkbox" data-f="${k}" ${f[k]?"checked":""}>${l}</label>`).join("")}</div>
-    <details><summary>Histórico (${(i.hist||[]).length})</summary>
-      <ul class="hist">${(i.hist||[]).slice().reverse().map(h=>`<li><b>${ESC(fd(h.d))}</b>${ESC(h.t)}</li>`).join("")}</ul>
-      <div class="addh"><input placeholder="Ex.: e-mail enviado; ligaram pedindo RG; processo nº…" data-h><button class="btn min" data-addh>Registrar</button></div>
-    </details>`;
-  }
-  for(const el of [...box.children]) if(el.dataset.id&&!S.inst.some(i=>i.id===el.dataset.id)) el.remove();
-  box.querySelector("p.mut")?.remove();
-}
-$("inst").addEventListener("change",e=>{
-  const c=e.target.closest("[data-id]");if(!c)return;const i={...S.inst.find(x=>x.id===c.dataset.id)};
-  if(e.target.dataset.k){const k=e.target.dataset.k;i[k]=k==="etapa"?Number(e.target.value):e.target.value;
-    if(k==="etapa"&&i[k]>=0){i.hist=[...(i.hist||[]),{d:iso(),t:"Etapa: "+ETAPAS[i[k]]}]}}
-  else if(e.target.dataset.f){i.flags={...(i.flags||{}),[e.target.dataset.f]:e.target.checked}}
-  else return;
-  salvar("inst",i);
-});
-$("inst").addEventListener("click",e=>{
-  if(!e.target.matches("[data-addh]"))return;const c=e.target.closest("[data-id]"),inp=c.querySelector("[data-h]"),t=inp.value.trim();if(!t)return;
-  const i={...S.inst.find(x=>x.id===c.dataset.id)};i.hist=[...(i.hist||[]),{d:iso(),t}];inp.value="";salvar("inst",i);
-});
-function iso(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`}
+/* ---------- telas ---------- */
+const TABS=[["inicio","Início"],["tarefas","Tarefas"],["secretarias","Secretarias"],["escolas","Escolas e campo"],["prazos","Prazos"],["paginas","Páginas"],["novo","+ Registrar"]];
+function nav(){$("nav").innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" aria-current="${S.tab===k&&!S.view}">${n}</button>`).join("")}
+$("nav").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;S.tab=b.dataset.t;S.view=null;render();scrollTo(0,0)});
+function render(){nav();const m=$("main");if(S.view)return;({inicio,tarefas,secretarias,escolas,prazos,paginas,novo})[S.tab](m)}
 
-/* ---------- escolas ---------- */
-function renderEsc(){
-  const fm=$("fMun").value,fs=$("fStatus").value,box=$("esc");
-  const lst=S.esc.filter(e=>(!fm||e.mun===fm)&&(!fs||e.status===fs)).sort((a,b)=>(a.cod||"").localeCompare(b.cod||""));
-  if(box.contains(document.activeElement)&&document.activeElement.tagName!=="BUTTON")return;
-  box.innerHTML=lst.length?lst.map(e=>`<div class="card" data-id="${ESC(e.id)}">
-    <div class="ihead"><h3>${ESC(e.cod?e.cod+" · ":"")}${ESC(e.nome)}</h3><span class="pill ${e.status==="Selecionada"?"ok":e.status==="Descartada"?"":"atn"}">${ESC(e.status)}</span></div>
-    <div class="small mut">${ESC(MUNN[e.mun]||"")} · ${ESC(e.rede)}${e.inep?" · INEP "+ESC(e.inep):""}</div>
-    <div class="row" style="margin-top:10px">
-      <div><label>Situação</label><select data-k="status">${ESTATUS.map(s=>`<option ${s===e.status?"selected":""}>${s}</option>`).join("")}</select></div>
-      <div><label>Matrículas</label><input data-k="mat" value="${ESC(e.mat||"")}" inputmode="numeric"></div>
-      <div><label>Estudantes no transporte</label><input data-k="transp" value="${ESC(e.transp||"")}"></div>
-      <div><label>Turma(s) de 9º ano</label><input data-k="nono" value="${ESC(e.nono||"")}"></div>
-      <div><label>Latitude</label><input data-k="lat" value="${ESC(e.lat||"")}" inputmode="decimal" placeholder="-22.5"></div>
-      <div><label>Longitude</label><input data-k="lon" value="${ESC(e.lon||"")}" inputmode="decimal" placeholder="-42.8"></div>
-    </div>
-    ${dist(e)!=null?`<p class="small mut" style="margin:6px 0 0">Cerca de ${dist(e).toFixed(1).replace(".",",")} km em linha reta da sede de ${ESC(MUNN[e.mun]||"")}.</p>`:""}
-    <div style="display:flex;flex-wrap:wrap;gap:18px;margin:12px 0">
-      <div><label>Interesse para a coleção de situações</label><div class="score" data-s="int">${[1,2,3].map(n=>`<button class="${(e.int||0)>=n?"on":""}" data-n="${n}" aria-label="Interesse ${n}">${n}</button>`).join("")}</div></div>
-      <div><label>Disposição da escola</label><div class="score" data-s="disp">${[1,2,3].map(n=>`<button class="${(e.disp||0)>=n?"on":""}" data-n="${n}" aria-label="Disposição ${n}">${n}</button>`).join("")}</div></div>
-    </div>
-    <label>O que torna esta situação interessante</label>
-    <div class="tags">${TAGS.map(t=>`<button class="tag" data-tag="${ESC(t)}" aria-pressed="${(e.tags||[]).includes(t)}">${ESC(t)}</button>`).join("")}</div>
-    <div style="margin-top:10px"><label>Notas</label><textarea data-k="notas">${ESC(e.notas||"")}</textarea></div>
-    <div style="margin-top:8px;text-align:right"><button class="btn sec min" data-del>Remover</button></div>
-  </div>`).join(""):`<p class="mut">Nenhuma escola cadastrada${fm||fs?" com esse filtro":""}. As candidatas aparecem quando os dados das Secretarias chegarem.</p>`;
+function inicio(m){
+  const ab=S.issues.filter(i=>i.state==="open"),hoje=new Date();
+  const prox=S.ms.filter(x=>x.state==="open"&&x.due_on).sort((a,b)=>a.due_on<b.due_on?-1:1)[0];
+  const dias=prox?Math.ceil((new Date(prox.due_on)-hoje)/864e5):null;
+  const sec=S.issues.filter(i=>tem(i,"Secretarias","SEEDUC"));
+  m.innerHTML=`<div class="g">
+    <div class="card"><div class="small mut">Próximo prazo</div><div class="big ${dias!==null&&dias<15?"late":""}">${dias===null?"—":dias}</div><div class="small">${prox?`dias até ${fd(prox.due_on)}: ${ESC(prox.title)}`:"sem prazos abertos"}</div></div>
+    <div class="card"><div class="small mut">Pendências abertas</div><div class="big">${ab.length}</div><div class="small">issues em aberto</div></div>
+    <div class="card"><div class="small mut">Secretarias concluídas</div><div class="big">${sec.filter(i=>i.state==="closed").length} / ${sec.length}</div><div class="small">anuência notificada no CEP</div></div>
+  </div>
+  <h2 style="font-size:20px;margin:22px 0 10px">Atualizados recentemente</h2>
+  <div class="lista">${ab.slice(0,6).map(itemHTML).join("")||'<p class="mut">Nada em aberto.</p>'}</div>
+  <p class="small mut" style="margin-top:18px">Também dá para ver tudo direto no <a href="${WEB}" target="_blank" rel="noopener">GitHub</a>.</p>`;
 }
-const num=v=>{const n=parseFloat(String(v??"").replace(",","."));return isFinite(n)?n:null};
-function dist(e){const a=num(e.lat),b=num(e.lon),s=SEDES[e.mun];if(a==null||b==null||!s)return null;const r=Math.PI/180,dl=(a-s[0])*r,dg=(b-s[1])*r,x=Math.sin(dl/2)**2+Math.cos(a*r)*Math.cos(s[0]*r)*Math.sin(dg/2)**2;return 12742*Math.asin(Math.sqrt(x))}
-function renderMapa(){
-  const svg=$("mapa"),W=svg.clientWidth||600,H=380,pad=40;
-  const pts=[...MUN.map(([c,n])=>({tipo:"sede",lab:n,lat:SEDES[c][0],lon:SEDES[c][1]})),...S.esc.filter(e=>num(e.lat)!=null&&num(e.lon)!=null&&e.status!=="Descartada").map(e=>({tipo:"esc",lab:e.cod||e.nome,lat:num(e.lat),lon:num(e.lon),sel:e.status==="Selecionada"}))];
-  let la0=Math.min(...pts.map(p=>p.lat)),la1=Math.max(...pts.map(p=>p.lat)),lo0=Math.min(...pts.map(p=>p.lon)),lo1=Math.max(...pts.map(p=>p.lon));
-  const k=Math.cos(-22.6*Math.PI/180),sx=(W-2*pad)/((lo1-lo0)*k||1),sy=(H-2*pad)/((la1-la0)||1),s=Math.min(sx,sy);
-  const cx=(lo0+lo1)/2,cy=(la0+la1)/2,X=lo=>W/2+(lo-cx)*k*s,Y=la=>H/2-(la-cy)*s;
-  const km=10,bar=km/111*s;
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  svg.innerHTML=`<rect width="${W}" height="${H}" rx="12" fill="var(--mata2)"/>`+pts.map(p=>p.tipo==="sede"?`<rect x="${X(p.lon)-6}" y="${Y(p.lat)-6}" width="12" height="12" fill="var(--ink)"/><text x="${X(p.lon)+10}" y="${Y(p.lat)+4}" font-size="13" font-weight="700" fill="var(--ink)">${ESC(p.lab)}</text>`:`<circle cx="${X(p.lon)}" cy="${Y(p.lat)}" r="${p.sel?8:6}" fill="${p.sel?"var(--mata)":"var(--ocre)"}" stroke="var(--bg)" stroke-width="2"/><text x="${X(p.lon)+10}" y="${Y(p.lat)-8}" font-size="12" fill="var(--ink)">${ESC(p.lab)}</text>`).join("")+`<line x1="${pad}" x2="${pad+bar}" y1="${H-18}" y2="${H-18}" stroke="var(--ink)" stroke-width="3"/><text x="${pad}" y="${H-24}" font-size="12" fill="var(--ink)">${km} km</text><circle cx="${W-190}" cy="${H-18}" r="6" fill="var(--ocre)"/><text x="${W-180}" y="${H-14}" font-size="12" fill="var(--ink)">candidata</text><circle cx="${W-110}" cy="${H-18}" r="7" fill="var(--mata)"/><text x="${W-100}" y="${H-14}" font-size="12" fill="var(--ink)">selecionada</text>`;
+function tarefas(m){
+  const ls=[...new Set(S.issues.flatMap(labs))].sort();
+  const lst=S.issues.filter(i=>(S.filtro==="__fechadas"?i.state==="closed":i.state==="open")&&(!S.filtro||S.filtro==="__fechadas"||tem(i,S.filtro)));
+  m.innerHTML=`<div class="chips">${[["","Todas abertas"],...ls.map(l=>[l,l]),["__fechadas","Concluídas"]].map(([v,n])=>`<button class="chip" data-f="${ESC(v)}" aria-pressed="${S.filtro===v}">${ESC(n)}</button>`).join("")}</div><div class="lista">${lst.map(itemHTML).join("")||'<p class="mut">Nada aqui.</p>'}</div>`;
 }
-const roMapa=new ResizeObserver(()=>renderMapa());roMapa.observe($("mapa"));
+function secretarias(m){const l=S.issues.filter(i=>tem(i,"Secretarias","SEEDUC")).sort((a,b)=>a.number-b.number);m.innerHTML=`<p class="mut" style="margin-top:0">Toque numa instituição para marcar etapas e registrar contatos.</p><div class="lista">${l.map(itemHTML).join("")}</div>`}
+function escolas(m){const g=[["Escolas","Escolas candidatas"],["Campo","Visitas e diário"],["Entrevista","Entrevistas"],["Oficina","Oficinas"],["Orientação","Orientações"],["Gastos","Gastos"]];
+  m.innerHTML=g.map(([l,t])=>{const x=S.issues.filter(i=>tem(i,l));return `<h2 style="font-size:18px;margin:18px 0 8px">${t} <span class="mut small">${x.filter(i=>i.state==="open").length} abertos · ${x.filter(i=>i.state==="closed").length} concluídos</span></h2><div class="lista">${x.map(itemHTML).join("")||'<p class="mut small" style="margin:0">Nenhum registro. Use “+ Registrar”.</p>'}</div>`}).join("")}
+function prazos(m){const h=new Date();m.innerHTML=`<div class="lista">${S.ms.map(x=>{const tot=x.open_issues+x.closed_issues,late=x.state==="open"&&x.due_on&&new Date(x.due_on)<h;return `<div class="card"><h3 style="font-size:16px">${x.state==="closed"?"✓ ":""}${ESC(x.title)}</h3><div class="meta ${late?"late":""}">${x.due_on?fd(x.due_on):"sem data"}${tot?` · ${x.closed_issues} de ${tot} concluídos`:""}</div>${tot?`<div class="barra"><i style="width:${x.closed_issues/tot*100}%"></i></div>`:""}${x.description?`<div class="meta">${ESC(x.description)}</div>`:""}</div>`}).join("")}</div>`}
 
-/* ---------- coleção de situações ---------- */
-function escolasGrade(){const sel=S.esc.filter(e=>e.status==="Selecionada");return (sel.length?sel:S.esc.filter(e=>e.status!=="Descartada")).sort((a,b)=>(a.cod||a.nome).localeCompare(b.cod||b.nome))}
-const cel=(e,i)=>S.grade.find(g=>g.id===`${e}__${i}`);
-function renderGrade(){
-  const es=escolasGrade(),t=$("grade");
-  $("gradeNota").textContent=es.length?(S.esc.some(e=>e.status==="Selecionada")?"Mostrando as escolas selecionadas.":"Ainda sem escolas selecionadas: mostrando as candidatas."):"As linhas aparecem quando houver escolas cadastradas na aba Escolas.";
-  if(!es.length){t.innerHTML="";return}
-  t.innerHTML=`<thead><tr><th></th>${CURTO.map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${es.map(e=>`<tr><td class="name">${ESC(e.cod||e.nome)}</td>${CURTO.map((c,i)=>{const g=cel(e.id,i),f=+g?.forca||0;const on=S.cel&&S.cel.e===e.id&&S.cel.i===i;return `<td><button data-e="${ESC(e.id)}" data-i="${i}" class="f${f}${on?" sel":""}" aria-label="${ESC(e.cod||e.nome)}, ${c}">${g?.sint?"✓":""}</button></td>`}).join("")}</tr>`).join("")}</tbody>`;
-}
-$("grade").addEventListener("click",ev=>{const b=ev.target.closest("button[data-e]");if(!b)return;S.cel={e:b.dataset.e,i:+b.dataset.i};abrirCel()});
-function abrirCel(){
-  const {e,i}=S.cel,es=S.esc.find(x=>x.id===e),g=cel(e,i)||{};
-  $("celEd").style.display="block";const qq=Q(i);$("celTit").textContent=`${es?.cod||es?.nome||""} · ${qq[0]}`;$("celDesc").textContent=qq[1]+(qq[2]?" No campo: "+qq[2]:"");
-  $("gSint").value=g.sint||"";$("gEvid").value=g.evid||"";$("gForca").value=String(g.forca||0);$("gMsg").textContent="";
-  renderGrade();$("celEd").scrollIntoView({block:"nearest"});
-}
-$("gSalvar").addEventListener("click",()=>{if(!S.cel)return;const {e,i}=S.cel;salvar("grade",{id:`${e}__${i}`,esc:e,conc:i,sint:$("gSint").value.trim(),evid:$("gEvid").value.trim(),forca:+$("gForca").value});$("gMsg").textContent="Salvo."});
-$("gFechar").addEventListener("click",()=>{S.cel=null;$("celEd").style.display="none";renderGrade()});
+const PAGS=[["README.md","Início do repositório"],["painel/02-secretarias.md","Secretarias"],["painel/03-contatos.md","Contatos"],["painel/04-emails.md","Modelos de e-mail"],["painel/05-escolas.md","Escolas candidatas"],["painel/06-campo.md","Campo"],["painel/07-analise.md","Análise"],["painel/08-escrita.md","Escrita"],["painel/09-prazos-e-banca.md","Prazos e banca"],["painel/10-gastos-e-backup.md","Gastos e backup"],["painel/11-producao-e-devolutiva.md","Produção e devolutiva"],["painel/12-documentos.md","Documentos"],["referencia/objetivos-cronograma.md","Objetivos e cronograma"],["referencia/situacao-geografica.md","Situação geográfica (Quadro 2)"],["referencia/protocolo-de-dados.md","Protocolo de dados"]];
+function paginas(m){m.innerHTML=`<div class="lista">${PAGS.map(([p,n])=>`<button class="item" data-p="${p}"><h3>${n}</h3></button>`).join("")}</div>`}
 
-/* ---------- listas genéricas ---------- */
-function campo(k,[f,l,tp,op]){const id=`f_${k}_${f}`;
-  if(tp==="select")return `<div><label for="${id}">${l}</label><select id="${id}">${op.map(o=>`<option>${ESC(o)}</option>`).join("")}</select></div>`;
-  if(tp==="textarea")return `<div style="grid-column:1/-1"><label for="${id}">${l}</label><textarea id="${id}"></textarea></div>`;
-  if(tp==="tags")return `<div style="grid-column:1/-1"><label>${l}</label><div class="tags" id="${id}">${op.map(o=>`<button type="button" class="tag" data-v="${ESC(o)}" aria-pressed="false">${ESC(o)}</button>`).join("")}</div></div>`;
-  return `<div><label for="${id}">${l}</label><input id="${id}" type="${tp==="money"||tp==="number"?"number":tp}" ${tp==="money"?'step="0.01" inputmode="decimal"':""}></div>`}
-function montarListas(){
-  for(const box of document.querySelectorAll("[data-list]")){const k=box.dataset.list,c=L[k];
-    box.className="card";
-    box.innerHTML=`<h3>${c.t}</h3>${c.nota?`<p class="small mut" style="margin:4px 0 0">${c.nota}</p>`:""}<div id="L-${k}" style="margin-top:10px"></div>
-    <details id="D-${k}" style="margin-top:12px"><summary id="S-${k}">${c.add}</summary><form id="F-${k}" data-k="${k}" style="margin-top:12px"><div class="row">${c.f.map(f=>campo(k,f)).join("")}</div>
-    <div style="margin-top:12px"><button class="btn" type="submit">Salvar</button> <button class="btn sec" type="button" data-cancel>Cancelar</button> <span class="small mut" data-msg></span></div></form></details>`;
-  }
+/* ---------- página markdown ---------- */
+const limpa=h=>window.DOMPurify?DOMPurify.sanitize(h,{FORBID_TAGS:["style","form"],FORBID_ATTR:["style"]}):"";
+async function abrirPagina(p){
+  S.view={p};nav();const m=$("main");m.innerHTML=`<p class="mut">Carregando…</p>`;
+  try{
+    const h=await gh(`/contents/${p.split("/").map(encodeURIComponent).join("/")}?ref=main`,{accept:"application/vnd.github.html+json"});
+    const n=(PAGS.find(x=>x[0]===p)||[p,p])[1];
+    m.innerHTML=`<div class="topo"><button class="btn sec min" data-volta>← Voltar</button><a class="btn sec min" href="${WEB}/edit/main/${ESC(p)}" target="_blank" rel="noopener" style="text-decoration:none">Editar no GitHub</a></div><h2 style="margin-bottom:10px">${ESC(n)}</h2><div class="md" id="md"></div>`;
+    $("md").innerHTML=limpa(h);
+    $("md").querySelectorAll("pre").forEach(pre=>{const b=document.createElement("button");b.className="btn min copiar";b.textContent="Copiar";b.onclick=async()=>{try{await navigator.clipboard.writeText((pre.querySelector("code")||pre).innerText.replace(/Copiar$/,"").trimEnd());status("Copiado")}catch(e){status("Não deu para copiar: selecione o texto.")}};pre.appendChild(b)});
+    ligarLinks($("md"),p);
+  }catch(e){m.innerHTML=`<button class="btn sec min" data-volta>← Voltar</button><p>Não foi possível abrir a página.</p>`}
 }
-function valor(k,f,v){const d=L[k].f.find(x=>x[0]===f),tp=d?.[2];
-  if(tp==="date")return ESC(fd(v));if(tp==="money")return v===""||v==null?"":ESC(brl(v));if(tp==="tags")return ESC((v||[]).join(", "));
-  if(tp==="textarea"){const s=String(v??"");return ESC(s.length>160?s.slice(0,160)+"…":s)}
-  if(f==="link"&&/^https:\/\//.test(v||""))return `<a href="${ESC(v)}" target="_blank" rel="noopener">abrir</a>`;
-  return ESC(v)}
-function renderList(k){
-  const c=L[k],box=$("L-"+k);if(!box)return;
-  if(box.contains(document.activeElement)&&document.activeElement.tagName==="SELECT")return;
-  const [sf,dir]=c.sort,lst=S[k].slice().sort((a,b)=>{const x=a[sf],y=b[sf];if(x==null||x==="")return 1;if(y==null||y==="")return -1;return (typeof x==="number"&&typeof y==="number"?x-y:String(x).localeCompare(String(y),"pt-BR",{numeric:true}))*dir});
-  if(!lst.length){box.innerHTML=`<p class="mut small" style="margin:0">Nada registrado ainda.</p>`;return}
-  const lab=f=>c.f.find(x=>x[0]===f)[1];
-  box.innerHTML=`<div class="scroll"><table class="stack"><thead><tr>${c.c.map(f=>`<th>${lab(f)}</th>`).join("")}<th></th></tr></thead><tbody>${lst.map(r=>`<tr data-id="${ESC(r.id)}">${c.c.map(f=>{const d=c.f.find(x=>x[0]===f);if(d[4])return `<td><select data-inl="${f}" aria-label="${d[1]}">${d[3].map(o=>`<option ${o===r[f]?"selected":""}>${ESC(o)}</option>`).join("")}</select></td>`;return `<td>${valor(k,f,r[f])}</td>`}).join("")}<td style="white-space:nowrap"><button class="btn sec min" data-ed>Editar</button> <button class="btn sec min" data-del>Remover</button></td></tr>`).join("")}</tbody></table></div>`;
-}
-function lerForm(k){const o={};for(const [f,,tp] of L[k].f){const el=$(`f_${k}_${f}`);if(tp==="tags")o[f]=[...el.querySelectorAll('[aria-pressed="true"]')].map(b=>b.dataset.v);else if(tp==="number"||tp==="money")o[f]=el.value===""?"":+el.value;else o[f]=el.value.trim()}return o}
-function limparForm(k){for(const [f,,tp,op] of L[k].f){const el=$(`f_${k}_${f}`);if(tp==="tags")el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed","false"));else if(tp==="select")el.value=op[0];else el.value=""}S.edit[k]=null;$("S-"+k).textContent=L[k].add}
-document.addEventListener("submit",ev=>{const fm=ev.target;if(!fm.dataset.k)return;ev.preventDefault();const k=fm.dataset.k,o=lerForm(k);
-  const pri=L[k].f.find(x=>!["number","date","select","tags","money"].includes(x[2]));if(pri&&!o[pri[0]]){fm.querySelector("[data-msg]").textContent=`Preencha “${pri[1]}”.`;return}
-  const old=S.edit[k]?S[k].find(x=>x.id===S.edit[k]):null;salvar(k,{...(old||{}),...o,id:S.edit[k]||uid()});limparForm(k);fm.querySelector("[data-msg]").textContent="Salvo.";$("D-"+k).open=false});
-document.addEventListener("click",ev=>{
-  const t=ev.target;
-  if(t.matches(".tag[data-v]")){t.setAttribute("aria-pressed",t.getAttribute("aria-pressed")==="true"?"false":"true");return}
-  if(t.matches("[data-cancel]")){const k=t.closest("form").dataset.k;limparForm(k);$("D-"+k).open=false;return}
-  const box=t.closest('[id^="L-"]');if(!box)return;const k=box.id.slice(2),r=t.closest("tr[data-id]");if(!r)return;const it=S[k].find(x=>x.id===r.dataset.id);if(!it)return;
-  if(t.matches("[data-ed]")){S.edit[k]=it.id;for(const [f,,tp] of L[k].f){const el=$(`f_${k}_${f}`);if(tp==="tags")el.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String((it[f]||[]).includes(b.dataset.v))));else el.value=it[f]??""}$("S-"+k).textContent="Editando registro";$("D-"+k).open=true;$("D-"+k).scrollIntoView({block:"nearest"})}
-  if(t.matches("[data-del]")){if(r.dataset.conf)apagar(k,it.id);else{r.dataset.conf="1";t.textContent="Confirmar"}}
-});
-document.addEventListener("change",ev=>{const t=ev.target;if(!t.dataset.inl)return;const box=t.closest('[id^="L-"]'),r=t.closest("tr[data-id]");if(!box||!r)return;const k=box.id.slice(2),it=S[k].find(x=>x.id===r.dataset.id);if(it)salvar(k,{...it,[t.dataset.inl]:t.value})});
-
-function renderDocs(){
-  const g={};for(const l of (S.links||[]).slice().sort((a,b)=>(+a.ordem||0)-(+b.ordem||0)))(g[l.grupo||"Outros"]=g[l.grupo||"Outros"]||[]).push(l);
-  $("docs").innerHTML=Object.keys(g).length?Object.entries(g).map(([t,l])=>`<div class="card"><h3>${ESC(t)}</h3><ul>${l.map(x=>`<li>${/^https:\/\//.test(x.url||"")?`<a href="${ESC(x.url)}" target="_blank" rel="noopener">${ESC(x.nome)}</a>`:ESC(x.nome)}</li>`).join("")}</ul></div>`).join(""):`<p class="mut">Os links dos documentos aparecem depois de entrar.</p>`;
-  $("quadro").innerHTML=CURTO.map((c,i)=>{const q=Q(i);return `<div class="card"><h3>${ESC(q[0])}</h3>${q[1]?`<p>${ESC(q[1])}</p>`:""}${q[2]?`<span class="ins">No campo: ${ESC(q[2])}</span>`:""}</div>`}).join("");
-  const c=(S.config||[]).find(x=>x.id==="assinatura");if(document.activeElement!==$("assin"))$("assin").value=c?.texto||"";
-}
-function renderEscrita(){
-  const cs=S.capitulos,pg=cs.reduce((s,c)=>s+(+c.paginas||0),0),meta=cs.reduce((s,c)=>s+(+c.meta||0),0);
-  const fim=pd("2028-07-31"),meses=Math.max(1,Math.round((fim-hoje())/(864e5*30.4)));
-  $("escritaResumo").innerHTML=cs.length?`<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:end"><div><div class="big">${pg}${meta?` <span class="mut" style="font-size:20px">/ ${meta} p.</span>`:""}</div><div class="small mut">páginas escritas</div></div>${meta?`<div><div class="big">${Math.max(0,Math.ceil((meta-pg)/meses))}</div><div class="small mut">páginas por mês até jul/2028</div></div>`:""}</div>${meta?`<div class="meter" style="margin-top:12px"><i style="width:${Math.min(100,pg/meta*100)}%"></i></div>`:""}<div style="margin-top:12px;display:grid;gap:6px">${cs.slice().sort((a,b)=>(+a.ordem||0)-(+b.ordem||0)).map(c=>`<div style="display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:10px;align-items:center"><span class="small">${ESC(c.titulo)} <span class="mut">· ${ESC(c.status)}</span></span><div class="meter"><i style="width:${c.meta?Math.min(100,(+c.paginas||0)/c.meta*100):0}%"></i></div></div>`).join("")}</div>`:`<p class="mut" style="margin:0">Cadastre os capítulos do sumário provisório com uma meta de páginas. O painel calcula quanto escrever por mês até julho de 2028.</p>`;
-}
-function renderOrc(){
-  const por=Object.fromEntries(ORC.map(o=>[o[0],0]));for(const g of S.gastos)por[g.item]=(por[g.item]||0)+(+g.valor||0);
-  const tot=Object.values(por).reduce((a,b)=>a+b,0);
-  $("orcamento").innerHTML=ORC.map(([n,v])=>{const g=por[n]||0;return `<div style="display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr) minmax(0,9em);gap:10px;align-items:center;margin:6px 0"><span class="small">${n}</span><div class="meter"><i style="width:${Math.min(100,g/v*100)}%;${g>v?"background:var(--alerta)":""}"></i></div><span class="small ${g>v?"late":"mut"}">${brl(g)} / ${brl(v)}</span></div>`}).join("")+`<p style="margin:10px 0 0"><b>Total:</b> ${brl(tot)} de R$ 5.010,00</p>`;
-}
-
-$("esc").addEventListener("change",e=>{const c=e.target.closest("[data-id]");if(!c||!e.target.dataset.k)return;salvar("esc",{...S.esc.find(x=>x.id===c.dataset.id),[e.target.dataset.k]:e.target.value})});
-$("esc").addEventListener("click",e=>{
-  const c=e.target.closest("[data-id]");if(!c)return;const it={...S.esc.find(x=>x.id===c.dataset.id)};
-  if(e.target.dataset.tag){const t=e.target.dataset.tag,s=new Set(it.tags||[]);s.has(t)?s.delete(t):s.add(t);it.tags=[...s];salvar("esc",it)}
-  else if(e.target.dataset.n){const k=e.target.parentElement.dataset.s,n=Number(e.target.dataset.n);it[k]=it[k]===n?0:n;salvar("esc",it)}
-  else if(e.target.hasAttribute("data-del")){if(c.dataset.conf){apagar("esc",it.id)}else{c.dataset.conf="1";e.target.textContent="Confirmar remoção"}}
-});
-$("eAdd").addEventListener("click",()=>{
-  const nome=$("eNome").value.trim();if(!nome){$("eMsg").textContent="Informe o nome da escola.";return}
-  salvar("esc",{id:uid(),nome,mun:$("eMun").value,rede:$("eRede").value,inep:$("eInep").value.trim(),cod:$("eCod").value.trim().toUpperCase(),status:"Candidata",tags:[],criado:iso()});
-  for(const k of["eNome","eInep","eCod"])$(k).value="";S.drafts={};$("eMsg").textContent="Escola adicionada.";
-});
-$("fMun").addEventListener("change",renderEsc);$("fStatus").addEventListener("change",renderEsc);
-
-/* ---------- atividades ---------- */
-function renderAtv(){
-  const tb=$("atv").tBodies[0];
-  const lst=S.atv.slice().sort((a,b)=>(a.data||"9")<(b.data||"9")?-1:1);
-  tb.innerHTML=lst.length?lst.map(a=>`<tr data-id="${ESC(a.id)}"><td><b>${ESC(a.cod)}</b></td><td>${ESC(a.tipo)}</td><td>${ESC(a.local||"")}</td><td>${ESC(fd(a.data))}</td>
-    <td><div class="steps2">${PASSOS.map(([k,l])=>`<button class="${a.passos?.[k]?"on":""}" data-p="${k}" aria-pressed="${!!a.passos?.[k]}">${l}</button>`).join("")}</div></td>
-    <td><button class="btn sec min" data-del>Remover</button></td></tr>`).join(""):`<tr><td colspan="6" class="mut">Nenhuma atividade registrada ainda. As primeiras entrevistas estão previstas a partir de abril de 2027.</td></tr>`;
-}
-$("atv").addEventListener("click",e=>{
-  const r=e.target.closest("[data-id]");if(!r)return;const a={...S.atv.find(x=>x.id===r.dataset.id)};
-  if(e.target.dataset.p){a.passos={...(a.passos||{}),[e.target.dataset.p]:!a.passos?.[e.target.dataset.p]};salvar("atv",a)}
-  else if(e.target.hasAttribute("data-del")){if(r.dataset.conf)apagar("atv",a.id);else{r.dataset.conf="1";e.target.textContent="Confirmar"}}
-});
-$("aAdd").addEventListener("click",()=>{
-  const cod=$("aCod").value.trim().toUpperCase();if(!cod){$("aMsg").textContent="Informe o código.";return}
-  if(/[a-zà-ú]{3,}\s+[a-zà-ú]{3,}/i.test($("aLocal").value)&&!/^(SME|EST|SEEDUC|CAC|GUA|ITA|MAG)/i.test($("aLocal").value)){$("aMsg").textContent="Use códigos, não nomes.";return}
-  salvar("atv",{id:uid(),cod,tipo:$("aTipo").value,local:$("aLocal").value.trim().toUpperCase(),data:$("aData").value,passos:{agendada:true}});
-  for(const k of["aCod","aLocal","aData"])$(k).value="";S.drafts={};$("aMsg").textContent="Registrada.";
-});
-
-/* ---------- tarefas ---------- */
-function renderTar(){
-  const h=hoje(),lst=S.tar.slice().sort((a,b)=>(a.feito-b.feito)||((a.prazo||"9")<(b.prazo||"9")?-1:1));
-  $("tasks").innerHTML=lst.length?lst.map(t=>{const late=!t.feito&&t.prazo&&pd(t.prazo)<h;return `<div class="task ${t.feito?"done":""}" data-id="${ESC(t.id)}"><input type="checkbox" ${t.feito?"checked":""} aria-label="Concluída"><span>${ESC(t.t)}${t.grupo?` <span class="small mut">· ${ESC(t.grupo)}</span>`:""}</span><span class="small ${late?"late":"mut"}">${ESC(fd(t.prazo))}</span><button class="btn sec min" data-del aria-label="Remover">×</button></div>`}).join(""):`<p class="mut">Nenhuma tarefa.</p>`;
-}
-$("tasks").addEventListener("click",e=>{
-  const r=e.target.closest("[data-id]");if(!r)return;const t={...S.tar.find(x=>x.id===r.dataset.id)};
-  if(e.target.type==="checkbox"){t.feito=e.target.checked;salvar("tar",t)}
-  else if(e.target.hasAttribute("data-del")){if(r.dataset.conf)apagar("tar",t.id);else{r.dataset.conf="1";e.target.textContent="Apagar?"}}
-});
-$("tAdd").addEventListener("click",()=>{const t=$("tTxt").value.trim();if(!t)return;salvar("tar",{id:uid(),t,prazo:$("tPrazo").value,feito:false});$("tTxt").value="";$("tPrazo").value="";S.drafts={}});
-
-/* ---------- e-mails ---------- */
-function destinos(){return S.inst.length?S.inst:[{id:"sme-cac",nome:"SME Cachoeiras de Macacu",mun:"CAC",email:"semec@cachoeirasdemacacu.rj.gov.br"},{id:"sme-gua",nome:"SME Guapimirim",mun:"GUA",email:"educacao@guapimirim.rj.gov.br"},{id:"sme-ita",nome:"SME Itaboraí",mun:"ITA",email:"sement@itaborai.rj.gov.br"},{id:"sme-mag",nome:"SME Magé",mun:"MAG",email:"sme@mage.rj.gov.br"},{id:"seeduc",nome:"SEEDUC-RJ",mun:"",email:"ciemetro2@educacao.rj.gov.br; ciemetro5@educacao.rj.gov.br; cieserrana2@educacao.rj.gov.br"}]}
-function renderMail(){
-  $("mList").innerHTML=MAILS.map(m=>`<button class="${m.id===S.mail?"on":""}" data-m="${m.id}">${m.nome}</button>`).join("");
-  const m=MAILS.find(x=>x.id===S.mail),ds=destinos().filter(d=>m.dest==="todos"||(m.dest==="sme"?d.id!=="seeduc":d.id==="seeduc"));
-  const sel=$("mDest");const cur=ds.some(d=>d.id===S.dest)?S.dest:ds[0]?.id;S.dest=cur;
-  sel.innerHTML=ds.map(d=>`<option value="${ESC(d.id)}" ${d.id===cur?"selected":""}>${ESC(d.nome)}</option>`).join("");
-  const d=ds.find(x=>x.id===cur)||{};
-  $("mPara").textContent=[d.email,d.email2].filter(Boolean).join("; ")||"—";$("mParaDica").textContent=m.para||"";$("mAss").textContent=m.ass;$("mTexto").textContent=m.txt(MUNN[d.mun]||"");$("mMsg").textContent="";
-}
-$("mList").addEventListener("click",e=>{if(e.target.dataset.m){S.mail=e.target.dataset.m;renderMail()}});
-$("mDest").addEventListener("change",e=>{S.dest=e.target.value;renderMail()});
-async function copiar(t){try{await navigator.clipboard.writeText(t);$("mMsg").textContent="Copiado."}catch(e){$("mMsg").textContent="Não foi possível copiar: selecione o texto e copie."}}
-$("mCopy").addEventListener("click",()=>copiar($("mTexto").textContent));
-$("mCopyAss").addEventListener("click",()=>copiar($("mAss").textContent));
-
-/* ---------- estáticos ---------- */
-for(const s of["eMun","fMun"])$(s).insertAdjacentHTML("beforeend",MUN.map(([c,n])=>`<option value="${c}">${n}</option>`).join(""));
-$("fStatus").insertAdjacentHTML("beforeend",ESTATUS.map(s=>`<option>${s}</option>`).join(""));
-$("aTipo").innerHTML=TIPOS.map(t=>`<option>${t}</option>`).join("");
-
-/* ---------- navegação ---------- */
-const TABS=["visao","instituicoes","escolas","campo","analise","escrita","tarefas","recursos","producao","emails","documentos","teoria"];
-function rota(){const h=location.hash.slice(1);S.tab=TABS.includes(h)?h:"visao";for(const t of TABS){$(t).classList.toggle("on",t===S.tab)}for(const a of $("nav").children)a.setAttribute("aria-current",a.getAttribute("href")==="#"+S.tab?"page":"false");if(S.tab==="escolas")renderMapa()}
-addEventListener("hashchange",rota);
-
-let pend=0;
-function render(){if(pend)return;pend=requestAnimationFrame(()=>{pend=0;
-  S.inst.sort((a,b)=>(a.ordem??9)-(b.ordem??9));
-  renderTopo();renderResumo();renderVisao();renderInst();renderEsc();renderMapa();renderAtv();renderTar();renderMail();renderGrade();renderEscrita();renderOrc();
-  for(const k in L)renderList(k);renderDocs();
+function ligarLinks(box,base){box.querySelectorAll("a[href]").forEach(a=>{
+  const href=a.getAttribute("href");let alvo=null;
+  const m1=href.match(new RegExp(`github\\.com/${OWNER}/${REPO}/(?:blob|tree)/main/(.+\\.md)`));
+  const m2=href.match(new RegExp(`github\\.com/${OWNER}/${REPO}/issues/(\\d+)$`));
+  if(m1)alvo={p:m1[1]};else if(m2)alvo={n:+m2[1]};
+  else if(!/^[a-z]+:|^#/.test(href)&&/\.md(#.*)?$/.test(href)){const u=new URL(href,"https://x/"+base);alvo={p:u.pathname.slice(1)}}
+  if(alvo){a.addEventListener("click",e=>{e.preventDefault();alvo.p?abrirPagina(alvo.p):abrirIssue(alvo.n)})}
+  else{a.target="_blank";a.rel="noopener"}
 })}
 
-/* ---------- conexão ---------- */
-async function carregar(){
-  if(!tok){$("login").hidden=false;return}
-  $("login").hidden=true;status("Carregando do GitHub…");
-  try{const d=await baixar();sha=d.sha;aplicar(d.col);lsSave();render();aviso("");status(Object.keys(dirty).length?"Alterações não salvas…":"Sincronizado");if(Object.keys(dirty).length)agendar()}
-  catch(e){
-    if(e.auth){$("login").hidden=false;$("lMsg").textContent="O token não foi aceito. Crie outro e cole aqui.";status("");return}
-    const l=lsLoad();for(const k in COL)S[k]=l[k]||[];render();status("Sem conexão: mostrando a última cópia deste aparelho.",1);
-  }
+/* ---------- issue ---------- */
+async function abrirIssue(n){
+  S.view={n};nav();const m=$("main");m.innerHTML=`<p class="mut">Carregando…</p>`;
+  try{
+    const [i,cs]=await Promise.all([gh(`/issues/${n}`,{accept:"application/vnd.github.full+json"}),gh(`/issues/${n}/comments?per_page=100`,{accept:"application/vnd.github.full+json"})]);
+    S.view.i=i;
+    m.innerHTML=`<div class="topo"><button class="btn sec min" data-volta>← Voltar</button><div><a class="btn sec min" href="${ESC(i.html_url)}" target="_blank" rel="noopener" style="text-decoration:none">GitHub</a> <button class="btn sec min" id="bEstado">${i.state==="open"?"Concluir":"Reabrir"}</button></div></div>
+    <h2>${ESC(i.title)}</h2><div class="meta" style="margin-bottom:12px">${labs(i).map(pill).join("")}${i.milestone?` · ${ESC(i.milestone.title)}`:""} · ${i.state==="open"?"aberto":"concluído"}</div>
+    <div class="card md" id="corpo"></div>
+    <div style="margin-top:8px"><button class="btn sec min" id="bEditar">Editar texto</button></div>
+    <div id="editor" hidden><label for="txtCorpo">Texto (Markdown)</label><textarea id="txtCorpo"></textarea><div style="margin-top:8px"><button class="btn" id="bGravar">Salvar</button> <button class="btn sec" id="bCancelar">Cancelar</button></div></div>
+    <h3 style="margin:22px 0 4px">Histórico</h3><div id="coments"></div>
+    <label for="novoCom">Novo registro (data e o que aconteceu)</label><textarea id="novoCom" style="min-height:90px;font-family:inherit;font-size:16px" placeholder="ex.: 12/01 – e-mail enviado com o ofício e anexos"></textarea>
+    <div style="margin-top:8px"><button class="btn" id="bComentar">Registrar</button></div>`;
+    $("corpo").innerHTML=limpa(i.body_html||"<p class='mut'>Sem descrição.</p>");ligarLinks($("corpo"),"");
+    $("corpo").querySelectorAll('input[type=checkbox]').forEach((c,k)=>{c.disabled=false;c.addEventListener("change",()=>marcar(k,c.checked,c))});
+    $("coments").innerHTML=cs.map(c=>`<div class="coment"><div class="meta">${new Date(c.created_at).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})}</div><div class="md">${limpa(c.body_html||"")}</div></div>`).join("")||'<p class="mut small">Nenhum registro ainda.</p>';
+    $("bEstado").onclick=async()=>{try{await gh(`/issues/${n}`,{method:"PATCH",body:{state:i.state==="open"?"closed":"open"}});status(i.state==="open"?"Concluído":"Reaberto");await carregar();abrirIssue(n)}catch(e){status("Não foi possível alterar.")}};
+    $("bComentar").onclick=async()=>{const t=$("novoCom").value.trim();if(!t)return;try{await gh(`/issues/${n}/comments`,{method:"POST",body:{body:t}});$("novoCom").value="";status("Registrado");abrirIssue(n)}catch(e){status("Não foi possível registrar.")}};
+    $("bEditar").onclick=()=>{$("txtCorpo").value=i.body||"";$("editor").hidden=false;$("bEditar").hidden=true};
+    $("bCancelar").onclick=()=>{$("editor").hidden=true;$("bEditar").hidden=false};
+    $("bGravar").onclick=async()=>{try{await gh(`/issues/${n}`,{method:"PATCH",body:{body:$("txtCorpo").value}});status("Salvo");abrirIssue(n);carregar()}catch(e){status("Não foi possível salvar.")}};
+  }catch(e){m.innerHTML=`<button class="btn sec min" data-volta>← Voltar</button><p>Não foi possível abrir.</p>`}
 }
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&tok&&!saving&&!Object.keys(dirty).length)carregar()});
-addEventListener("online",()=>{if(Object.keys(dirty).length)enviar();else carregar()});
-$("lEntrar").addEventListener("click",async()=>{
-  const v=$("ghTok").value.trim();if(!v){$("lMsg").textContent="Cole o token.";return}
-  $("lMsg").textContent="Conferindo…";
-  const r=await fetch(`https://api.github.com/repos/${GH.owner}/${GH.repo}`,{headers:{Authorization:"Bearer "+v,Accept:"application/vnd.github+json"}}).catch(()=>null);
-  if(!r||!r.ok){$("lMsg").textContent="Não consegui acessar o repositório com esse token. Confira se ele dá acesso a "+GH.repo+".";return}
-  tok=v;try{localStorage.setItem("gh-token",v)}catch(e){}$("ghTok").value="";carregar();
-});
-$("sair").addEventListener("click",()=>{if(Object.keys(dirty).length&&$("sair").dataset.c!=="1"){$("sair").dataset.c="1";$("sair").textContent="Há mudanças não salvas. Clique de novo para sair mesmo assim";return}try{localStorage.removeItem("gh-token");localStorage.removeItem("gh-dirty");localStorage.removeItem(LS)}catch(e){}location.reload()});
-if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+async function marcar(k,on,box){
+  box.disabled=true;
+  try{
+    const i=await gh(`/issues/${S.view.n}`);let c=-1;
+    const body=(i.body||"").replace(/^(\s*[-*] \[)( |x|X)(\])/gm,(all,a,b,d)=>(++c===k?a+(on?"x":" ")+d:all));
+    await gh(`/issues/${S.view.n}`,{method:"PATCH",body:{body}});status(on?"Etapa marcada":"Etapa desmarcada");
+    const it=S.issues.find(x=>x.number===S.view.n);if(it)it.body=body;
+  }catch(e){box.checked=!on;status("Não foi possível salvar.")}
+  box.disabled=false;
+}
 
-$("assinSalvar").addEventListener("click",()=>{salvar("config",{id:"assinatura",texto:$("assin").value});renderMail()});
-montarListas();rota();carregar();
+/* ---------- registrar ---------- */
+let MODELOS=null;
+async function novo(m){
+  m.innerHTML=`<p class="mut">Carregando modelos…</p>`;
+  if(!MODELOS){try{const fs=await gh("/contents/.github/ISSUE_TEMPLATE?ref=main");MODELOS=[];for(const f of fs.filter(f=>f.name.endsWith(".md"))){const t=await gh(`/contents/.github/ISSUE_TEMPLATE/${f.name}?ref=main`,{accept:"application/vnd.github.raw+json"});const mt=t.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);if(!mt)continue;const fm=Object.fromEntries(mt[1].split("\n").map(l=>{const i=l.indexOf(":");return [l.slice(0,i).trim(),l.slice(i+1).trim().replace(/^"|"$/g,"")]}));MODELOS.push({nome:fm.name,sobre:fm.about,titulo:fm.title||"",labels:(fm.labels||"").split(",").map(s=>s.trim()).filter(Boolean),corpo:mt[2]})}}catch(e){m.innerHTML=`<p>Não foi possível carregar os modelos.</p>`;return}}
+  m.innerHTML=`<p class="mut" style="margin-top:0">Escolha o que registrar.</p><div class="lista">${MODELOS.map((x,k)=>`<button class="item" data-mod="${k}"><h3>${ESC(x.nome)}</h3><div class="meta">${ESC(x.sobre)}</div></button>`).join("")}<button class="item" data-mod="-1"><h3>Tarefa livre</h3><div class="meta">Qualquer outra pendência</div></button></div>`;
+}
+function formNovo(k){
+  const x=k>=0?MODELOS[k]:{nome:"Tarefa",titulo:"",labels:[],corpo:""};S.view={novo:k};nav();
+  const ls=Object.keys(S.labels).filter(l=>!["bug","documentation","duplicate","enhancement","good first issue","help wanted","invalid","question","wontfix","accessibility"].includes(l));
+  $("main").innerHTML=`<div class="topo"><button class="btn sec min" data-volta>← Voltar</button></div><h2>${ESC(x.nome)}</h2>
+  <label for="nTit">Título</label><input id="nTit" value="${ESC(x.titulo)}">
+  <label for="nLab">Rótulo</label><select id="nLab"><option value="">(nenhum)</option>${ls.map(l=>`<option ${x.labels.includes(l)?"selected":""}>${ESC(l)}</option>`).join("")}</select>
+  <label for="nMs">Prazo (milestone)</label><select id="nMs"><option value="">(nenhum)</option>${S.ms.filter(m=>m.state==="open").map(m=>`<option value="${m.number}">${ESC(m.title)}${m.due_on?" – "+fd(m.due_on):""}</option>`).join("")}</select>
+  <label for="nCorpo">Texto</label><textarea id="nCorpo" style="min-height:280px">${ESC(x.corpo)}</textarea>
+  <div style="margin-top:10px"><button class="btn" id="bCriar">Salvar no GitHub</button></div>`;
+  $("bCriar").onclick=async()=>{const t=$("nTit").value.trim();if(!t){status("Escreva um título.");return}$("bCriar").disabled=true;try{const b={title:t,body:$("nCorpo").value};if($("nLab").value)b.labels=[$("nLab").value];if($("nMs").value)b.milestone=+$("nMs").value;const i=await gh("/issues",{method:"POST",body:b});status("Registrado");await carregar();abrirIssue(i.number)}catch(e){$("bCriar").disabled=false;status("Não foi possível salvar.")}};
+}
+
+/* ---------- cliques gerais ---------- */
+$("main").addEventListener("click",e=>{
+  const t=e.target;
+  const it=t.closest("[data-n]");if(it&&it.classList.contains("item")){abrirIssue(+it.dataset.n);scrollTo(0,0);return}
+  const pg=t.closest("[data-p]");if(pg){abrirPagina(pg.dataset.p);scrollTo(0,0);return}
+  const mo=t.closest("[data-mod]");if(mo){formNovo(+mo.dataset.mod);return}
+  const ch=t.closest("[data-f]");if(ch){S.filtro=ch.dataset.f;render();return}
+  if(t.closest("[data-volta]")){S.view=null;render();scrollTo(0,0)}
+});
+
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+trancar();
 }
 </script>
 </body>
