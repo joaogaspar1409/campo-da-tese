@@ -1,5 +1,5 @@
-// Guarda só o aplicativo (nunca os dados nem o token) para abrir sem internet.
-const CACHE="campo-tese-v3";
+// Guarda o aplicativo para abrir sem internet. Os dados só existem cifrados; o token nunca passa por aqui.
+const CACHE="campo-tese-v4";
 const SHELL=["./","index.html","manifest.webmanifest","icon-192.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))));self.clients.claim()});
